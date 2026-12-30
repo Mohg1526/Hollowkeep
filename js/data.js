@@ -156,12 +156,25 @@ export const RINGS = {
   heart: { n: 'Ruby heart', i: 'I_Ruby', t: 'Every fight you win gives you 3 more health for the rest of the climb.' }, stone: { n: 'Whetstone', i: 'I_Rock05', t: 'Weapon damage +18%.' }, cat: { n: 'Cat\'s eye', i: 'I_Opal', t: 'The first blow of every attack comes slower.' },
   iron: { n: 'Iron fist', i: 'W_Fist005', t: 'Parries and dodges break guards 25% faster.' }, feather: { n: 'Raven feather', i: 'I_Feather01', t: 'Perfect dodges do not use up a dodge.', one: 1 }, riposte: { n: 'Riposte ring', i: 'Ac_Ring02', t: 'A perfect parry on their last blow leaves them open much longer.' },
   blood: { n: 'Bloodstone', i: 'I_Agate', t: 'Finishers heal you 10.' }, cinder: { n: 'Cinder charm', i: 'S_Fire03', t: 'Parrying sets the enemy on fire.' }, coil: { n: 'Storm coil', i: 'S_Thunder06', t: 'Perfect dodges strike them with lightning.' },
-  axe: { n: 'Headsman\'s knot', i: 'W_Axe010', t: 'Any hit finishes them off once they are below a tenth of their health.', one: 1 }, glassh: { n: 'Hourglass', i: 'I_Clock', t: 'Dodges come back 60% faster.' }, choir: { n: 'Choir bell', i: 'Ac_Medal01', t: 'Magic fills 35% faster.' },
+  axe: { n: 'Headsman\'s knot', i: 'W_Axe010', t: 'Any hit finishes them off once they are below a tenth of their health.', one: 1 }, glassh: { n: 'Hourglass', i: 'I_Clock', t: 'Dodges come back twice as fast.' }, choir: { n: 'Choir bell', i: 'Ac_Medal01', t: 'Magic fills 35% faster.' },
   buckler: { n: 'Heavy buckler', i: 'E_Metal06', t: 'Your shield slowly repairs itself.' }, thorn: { n: 'Thorned mail', i: 'S_Poison08', t: 'Blocking hurts the attacker.' }, clover: { n: 'Clover', i: 'I_Clover', t: '1 in 10 hits on you simply miss.' },
-  rage: { n: 'Last breath', i: 'S_Buff14', t: 'Below a third of your health, +50% damage.' }, phoenix: { n: 'Phoenix plume', i: 'I_Feather02', t: 'Once, get back up with 40 health instead of dying.', one: 1 }, crown: { n: 'Flawless crown', i: 'S_Holy08', t: 'The first hit you would take in every fight does nothing.', one: 1 }, tinder: { n: 'Dry tinder', i: 'I_Torch02', t: 'Burning enemies do 20% less damage.', one: 1 }
+  rage: { n: 'Last breath', i: 'S_Buff14', t: 'Below a third of your health, +80% damage.' }, phoenix: { n: 'Phoenix plume', i: 'I_Feather02', t: 'Once, get back up with 40 health instead of dying.', one: 1 }, crown: { n: 'Flawless crown', i: 'S_Holy08', t: 'The first hit you would take in every fight does nothing.', one: 1 }, tinder: { n: 'Dry tinder', i: 'I_Torch02', t: 'Burning enemies do 20% less damage.', one: 1 },
+  mirror: { n: 'Hand mirror', i: 'I_Mirror', t: 'After a perfect parry, your next hit does 80% more.' }, tusk: { n: 'Beast tusk', i: 'I_Fang', t: 'Enemies with a broken guard take 30% more from your hits.' }, ball: { n: 'Wrecking ball', i: 'I_IronBall', t: 'For the first 8 seconds of a fight, your hits do 40% more.' },
+  powder: { n: 'Powder keg', i: 'I_Cannon02', t: 'Stopping a charged attack sets off a blast.' }, shell: { n: 'Snail shell', i: 'I_SnailShell', t: 'A blow does half damage to you, once every 25 seconds.', one: 1 }, paw: { n: 'Rabbit’s foot', i: 'I_RabbitPaw', t: '10% of your hits do double.' },
+  cap: { n: 'Red cap', i: 'I_C_Mushroom', t: 'Flasks heal 25 more.' }, bread: { n: 'Traveller’s bread', i: 'I_C_Bread', t: 'Heal 8 after every fight you win.' }, meat: { n: 'Hot supper', i: 'I_C_Meat', t: 'Heal 25 now, and have 25 more health for the rest of the climb.' },
+  key: { n: 'Old key', i: 'I_Key03', t: 'One more choice whenever you pick a weapon, trinket or spell.', one: 1 }, map: { n: 'Castle map', i: 'I_Map', t: 'Resting also sharpens your weapon by 1.', one: 1 }, spy: { n: 'Spyglass', i: 'I_Telescope', t: 'You see the warning flash a little sooner.', one: 1 },
+  wing: { n: 'Bat wing', i: 'I_BatWing', t: 'You can dodge one more time before you tire.', one: 1 }, sapph: { n: 'Sapphire', i: 'I_Sapphire', t: 'Spells hit 30% harder.', mag: 1 }, ink: { n: 'Black ink', i: 'I_Ink', t: 'Start every fight with your magic half full.', one: 1, mag: 1 },
+  shard: { n: 'Frost shard', i: 'I_Crystal01', t: 'Perfect parries chill them. Chill them enough and they freeze.' }, sting: { n: 'Scorpion claw', i: 'I_ScorpionClaw', t: 'Every 10th hit does triple.', one: 1 }, jade: { n: 'Jade idol', i: 'I_Jade', t: 'Below half your health, perfect parries are easier.', one: 1 },
+  coal: { n: 'Black coal', i: 'I_Coal', t: 'Burning enemies take 20% more from your hits.' }, tent: { n: 'Kraken arm', i: 'I_Tentacle', t: 'Perfect dodges slow them for 3 seconds.' }, weight: { n: 'Lead weight', i: 'I_SilverBar', t: 'A broken guard stays broken 1 second longer.' },
+  ameth: { n: 'Amethyst', i: 'I_Amethist', t: 'Finishers fill 40% of your magic.', mag: 1 }, diam: { n: 'Diamond', i: 'I_Diamond', t: 'Above 80% of your health, your hits do 25% more.' }, leaf: { n: 'Lucky leaf', i: 'I_Leaf', t: 'Be hurt no more than once in a fight and get a flask.', one: 1 },
+  dragon: { n: 'Dragon’s blood', i: 'P_Red05', t: 'After you drink a flask, your hits do 60% more for 7 seconds.' }, locket: { n: 'Locket', i: 'Ac_Necklace01', t: 'Once a fight, falling below a quarter of your health slows them for 5 seconds.', one: 1 }, trophy: { n: 'Fallen helm', i: 'C_Elm04', t: 'Weapon damage +7% for every boss you have beaten this climb.' },
+  foxt: { n: 'Fox tail', i: 'I_FoxTail', t: 'They can no longer fake a blow.', one: 1 }, eye: { n: 'Glass eye', i: 'I_Eye', t: 'Charged attacks take one hit less to stop.', one: 1 }, collar: { n: 'Spiked collar', i: 'Ac_Necklace06', t: 'When a blow hurts you, it hurts them just as much.' }
 };
 export const SPELLS = {
-  flame: { n: 'Pillar of flame', i: 'S_Fire04', t: 'Burns hard and keeps burning.' }, bolt: { n: 'Thunderbolt', i: 'S_Thunder02', t: 'Interrupts anything and stuns for a moment.' }, grasp: { n: 'Dark grasp', i: 'S_Shadow05', t: 'Drains life. Heals you 14.' }, bomb: { n: 'Guardbreaker', i: 'S_Fire06', t: 'Smashes a big chunk of their guard.' }, slow: { n: 'Held breath', i: 'S_Wind04', t: 'Slows the enemy for 4 seconds.' }
+  flame: { n: 'Pillar of flame', i: 'S_Fire04', t: 'Burns hard and keeps burning.' }, bolt: { n: 'Thunderbolt', i: 'S_Thunder02', t: 'Interrupts anything and stuns for a moment.' }, grasp: { n: 'Dark grasp', i: 'S_Shadow05', t: 'Drains life. Heals you 14.' }, bomb: { n: 'Guardbreaker', i: 'S_Fire06', t: 'Smashes a big chunk of their guard.' }, slow: { n: 'Held breath', i: 'S_Wind04', t: 'Slows the enemy for 7 seconds.' },
+  blizz: { n: 'Blizzard', i: 'S_Ice05', t: 'Freezes them solid for 2 seconds.' }, ward: { n: 'Guardian light', i: 'S_Holy09', t: 'For 6 seconds, the next blow that would hit you does nothing.' }, hymn: { n: 'Battle hymn', i: 'S_Buff08', t: 'Your hits do 40% more for 8 seconds.' }, tox: { n: 'Witch’s brew', i: 'S_Poison06', t: 'Poison eats away at them for 10 seconds.' },
+  rain: { n: 'Rain of blades', i: 'S_Sword08', t: 'Five blades fall, one after another. Each wears down their guard.' }, skin: { n: 'Stone skin', i: 'S_Earth05', t: 'Blows do half damage to you for 10 seconds.' }, comet: { n: 'Falling star', i: 'S_Light01', t: 'Takes 2 seconds to land, and hits harder than any other spell.' },
+  twin: { n: 'Shadow twin', i: 'S_Shadow13', t: 'For 8 seconds a shadow repeats every hit for a third of the damage.' }, mendl: { n: 'Mending light', i: 'S_Holy10', t: 'Heals you 28. Does no damage.' }, tidew: { n: 'High tide', i: 'S_Water03', t: 'A wave hits them and gives you back all your dodges.' }
 };
 // What each fighter can start a climb with: only good things, nobody shares, and each has an outfit of its own (its place in the list).
 // The first three are there from the start. Beating the bosses on floors 3, 6 and 10 adds the fourth, fifth and sixth: more to pick from, not stronger.
@@ -238,14 +251,32 @@ export const ENDS = {
 export const SKIN_NAMES = { heir: LOOKS.map(l => l[0]), maul: ['Glacier', 'Ember', 'Forest', 'Dusk', 'Sandstone', 'Iron'], archer: ['Woodland', 'Skyline', 'Crimson', 'Silver', 'Twilight', 'Autumn'], mage: ['Tide', 'Pearl', 'Flame', 'Frost', 'Grove', 'Nightshade'], fist: ['Dune', 'Molten', 'Jade', 'Midnight', 'Lotus', 'Stormcloud'], blade: ['Gilded', 'Crimson', 'Lagoon', 'Winter', 'Raven', 'Rosewood'] };
 // Two things that make something new together. Each side lists what counts: sword:x or a trinket.
 export const COMBOS = {
-  wildfire: { n: 'Wildfire', t: 'Breaking a guard sets off a huge blast.', a: ['sword:ember', 'cinder'], b: ['sword:storm', 'coil'] },
-  steam: { n: 'Scalding frost', t: 'Burning a chilled enemy stops their attack, once every 8 seconds.', a: ['sword:frost'], b: ['cinder', 'tinder', 'sword:ember'] },
-  oath: { n: 'Blood oath', t: 'Once a fight, below a third of your health, you drain 20 of theirs.', a: ['blood', 'sword:leech'], b: ['rage'] },
-  block: { n: 'The block', t: 'After a finisher, their guard is already half broken.', a: ['axe'], b: ['glassh'] },
-  ghost: { n: 'Untouchable', t: 'Every 3rd perfect dodge leaves them wide open.', a: ['feather', 'coil'], b: ['crown', 'clover'] },
-  bramble: { n: 'Wall of thorns', t: 'Blocking wears down their guard too.', a: ['thorn'], b: ['buckler', 'iron'] },
-  mass: { n: 'Dark mass', t: 'Casting a spell gives back a dodge and 6 health.', a: ['choir'], b: ['heart', 'phoenix'] },
-  keen: { n: 'Keen eye', t: 'Every perfect parry makes you 1% stronger for the rest of the climb, up to 30%.', a: ['cat'], b: ['riposte', 'stone', 'sword:rapier'] }
+  wildfire: { n: 'Wildfire', t: 'Breaking a guard sets off a huge blast.', a: ['sword:ember', 'cinder', 'powder'], b: ['sword:storm', 'coil', 'powder', 'spell:bolt', 'spell:flame'] },
+  steam: { n: 'Scalding frost', t: 'Burning a chilled enemy stops their attack, once every 8 seconds.', a: ['sword:frost', 'shard'], b: ['cinder', 'tinder', 'sword:ember', 'spell:flame', 'coal'] },
+  oath: { n: 'Blood oath', t: 'Once a fight, below a third of your health, you drain 20 of theirs.', a: ['blood', 'sword:leech'], b: ['rage', 'locket', 'collar', 'sword:barbknife'] },
+  block: { n: 'The block', t: 'After a finisher, their guard is already half broken.', a: ['axe', 'spell:bomb', 'sword:starfist'], b: ['glassh', 'weight', 'tusk', 'ameth', 'sword:quake', 'sword:siege', 'sword:thorn'] },
+  ghost: { n: 'Untouchable', t: 'Every 3rd perfect dodge leaves them wide open.', a: ['feather', 'coil', 'wing', 'spell:ward'], b: ['crown', 'clover', 'locket'] },
+  bramble: { n: 'Wall of thorns', t: 'Blocking wears down their guard too.', a: ['thorn'], b: ['buckler', 'iron', 'shell'] },
+  mass: { n: 'Dark mass', t: 'Casting a spell gives back a dodge and 6 health.', a: ['choir', 'ink'], b: ['heart', 'phoenix', 'bread', 'meat'] },
+  keen: { n: 'Keen eye', t: 'Every perfect parry makes you 1% stronger for the rest of the climb, up to 30%.', a: ['cat', 'spy', 'jade'], b: ['riposte', 'stone', 'sword:rapier', 'mirror', 'sword:echo', 'sword:twinknife'] },
+  shatter: { n: 'Shatter', t: 'Your hits do double to a frozen enemy.', a: ['shard', 'sword:frost'], b: ['tusk', 'sting', 'sword:cleaver', 'riposte'] },
+  feast: { n: 'Feast', t: 'Below a third of your health, flasks heal double.', a: ['cap'], b: ['bread', 'meat', 'phoenix'] },
+  ambush: { n: 'Ambush', t: 'Hits that do double or triple wear down their guard.', a: ['mirror', 'ball', 'spell:hymn', 'sword:glass', 'sword:fan'], b: ['paw', 'sting', 'stone', 'sword:yew'] },
+  still: { n: 'Out of time', t: 'Slowed enemies take 25% more from your hits.', a: ['tent', 'locket', 'spell:slow'], b: ['spy', 'cat', 'jade', 'coil', 'sword:rapier'] },
+  inferno: { n: 'Inferno', t: 'Fire burns on them twice as long.', a: ['coal', 'cinder'], b: ['dragon', 'cinder', 'powder', 'sword:ember', 'tinder', 'spell:flame'] },
+  arcana: { n: 'Deep magic', t: 'Every 3rd spell in a fight gives you all your magic back.', a: ['ink', 'sapph', 'sword:reap'], b: ['ameth', 'choir', 'sword:tide'] },
+  fort: { n: 'Fortress', t: 'When your shell takes a blow, they stagger.', a: ['shell'], b: ['collar', 'buckler', 'weight'] },
+  perfect: { n: 'Untouched', t: 'At full health, finishers do 40% more.', a: ['diam', 'sword:royal'], b: ['leaf', 'crown', 'trophy', 'heart', 'sword:sunfist'] },
+  plague: { n: 'Plague', t: 'Poisoned enemies do 25% less damage.', a: ['spell:tox', 'sword:poisonknife'], b: ['collar', 'thorn', 'sting', 'clover'] },
+  heaven: { n: 'Heavenfall', t: 'Falling stars and blades wear down twice as much guard.', a: ['spell:comet', 'spell:rain'], b: ['powder', 'weight', 'ball', 'iron', 'sword:quartz', 'sword:storm'] },
+  glacier: { n: 'Deep freeze', t: 'The frozen stay frozen 1 second longer.', a: ['spell:blizz', 'shard'], b: ['shard', 'sword:frost', 'cat'] },
+  thief: { n: 'Master thief', t: 'Every boss leaves you one more trinket.', a: ['key', 'clover'], b: ['map', 'clover', 'foxt', 'heart'] },
+  dancer: { n: 'Dancer', t: 'With every dodge ready, your hits do 20% more.', a: ['wing', 'feather'], b: ['feather', 'glassh', 'tent', 'spell:tidew', 'sword:moonknife', 'sword:gavel'] },
+  game: { n: 'Big game', t: 'Stop a charged attack and they stay open 1 second longer.', a: ['eye'], b: ['trophy', 'tusk', 'powder', 'stone', 'sword:quake', 'sword:siege', 'sword:thorn'] },
+  martyr: { n: 'Martyr', t: 'Below a third of your health, your collar hurts them three times as much.', a: ['collar'], b: ['rage', 'phoenix', 'locket', 'sword:barbknife', 'sword:glass'] },
+  pair: { n: 'Two shadows', t: 'Your shadow twin hits twice as hard.', a: ['spell:twin'], b: ['paw', 'mirror', 'choir', 'sword:echo', 'sword:twinknife'] },
+  well: { n: 'Overflowing', t: 'Everything that heals you heals 30% more.', a: ['spell:mendl', 'spell:grasp'], b: ['cap', 'blood', 'heart', 'sword:leech'] },
+  statue: { n: 'Living statue', t: 'While your skin is stone, blows that hit you wear down their guard.', a: ['spell:skin'], b: ['shell', 'iron', 'buckler'] }
 };
 // Something odd about the fight behind a door
 export const TWISTS = {
