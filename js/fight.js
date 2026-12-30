@@ -44,6 +44,7 @@ export const bossAt = d => BOSSES[(d - 1) % TOP + 1];
 export function bargain(R) { const rings = shuf(trinkets(R)), free = shuf(Object.keys(CATCHES).filter(c => !(R.catches || []).includes(c) && !(c === 'dull' && !stats(R).shield) && !(c === 'wind' && stats(R).pips < 2))); return Math.random() < .5 ? { get: [{ k: 'ring', id: rings[0] }, { k: 'ring', id: rings[1] }], catch: free[0] || 'marked' } : { get: [{ k: 'sword', id: pick(finds(R)), lv: Math.min(11, lvl(R.depth) + 3) }], catch: free[0] || 'marked' }; }
 export function doors(R, o = {}) {
   const d = R.depth, b = bossAt(d); if (b) { const left = b.filter(k => !(R.met || []).includes(k)), foe = o.boss || pick(left.length ? left : b); R.met = [...(R.met || []), foe].slice(-7); return [{ foe, mod: d > TOP ? pick(Object.keys(MODS)) : null, reward: 'ring' }]; }
+  if (o.rival) return [{ foe: 'rival', mod: null, reward: 'ring', ghost: o.rival }];
   if (o.hunt && !R.hunted && d > 3 && (d === 9 || Math.random() < .4)) { R.hunted = 1; return [{ foe: 'hunter', mod: null, reward: 'ring', hunt: 1 }]; }
   const t = tier(d), pool = Object.keys(FOES).filter(k => !FOES[k].boss && (FOES[k].t === t || t === 4 && FOES[k].t === 3)); let p = shuf(pool.filter(k => !R.seen.includes(k))); if (p.length < 2) p = p.concat(shuf(pool.filter(k => !p.includes(k))));
   const cu = R.curse || 0, rw = shuf(['sword', 'ring', 'magic', cu >= 3 ? 'sword' : 'rest', 'ring']); if (rw[0] === rw[1]) rw[1] = rw[0] === 'ring' ? 'sword' : 'ring'; const out = [0, 1].map(i => ({ foe: p[i], mod: null, reward: rw[i] }));

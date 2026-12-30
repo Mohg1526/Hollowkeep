@@ -64,7 +64,11 @@ export const FOES = {
     st: [[['t', .9], ['t', .65]], [['v', .95], ['s', .7]], [['l', .9], ['t', .62], ['v', .6]], [['x', .95], ['s', .65]], [['o', .8], ['s', .6], ['l', .65]], [['t', .75], ['x', .8]], [['s', .62, 'f'], ['l', .7], ['o', .65]]] },
   // your own last heir, still walking the halls with the sword he fell with
   wraith: { name: 'A fallen heir', t: 9, hp: 560, dmg: 18, po: 84, home: 100, aura: '120,220,255', mv: { o: mv('combo', [1, 2, 3], [4, 5, 6, 7], 'U', 1.1, 46), s: mv('combo', [17, 17, 8], [9, 10, 11], 'R', 1, 46), u: mv('combo', [18, 19, 21], [0, 1, 2], 'D', 1, 44, { ha: 'up' }), x: mv('combo', [12, 12, 13], [14, 15, 16], 'x', 1.3, 44) },
-    st: [[['o', .85], ['s', .65]], [['s', .75], ['u', .6]], [['o', .6, 'f'], ['s', .65]], [['x', 1]], [['u', .75], ['o', .6], ['s', .6]], [['x', .85], ['u', .6]]] }
+    st: [[['o', .85], ['s', .65]], [['s', .75], ['u', .6]], [['o', .6, 'f'], ['s', .65]], [['x', 1]], [['u', .75], ['o', .6], ['s', .6]], [['x', .85], ['u', .6]]] },
+  // a friend's best heir, holding the stairs with everything a boss has
+  rival: { name: 'A rival', boss: 1, sc: 1.18, t: 9, hp: 1080, dmg: 20, po: 116, home: 106, aura: '255,90,70', mv: { o: mv('combo', [1, 2, 3], [4, 5, 6, 7], 'U', 1.1, 46), s: mv('combo', [17, 17, 8], [9, 10, 11], 'R', 1, 46), u: mv('combo', [18, 19, 21], [0, 1, 2], 'D', 1, 44, { ha: 'up' }), x: mv('combo', [12, 12, 13], [14, 15, 16], 'x', 1.3, 44) },
+    st: [[['o', .85], ['s', .65]], [['s', .75], ['u', .6]], [['o', .6, 'f'], ['s', .65]], [['x', 1]], [['u', .75], ['o', .6], ['s', .6]], [['x', .85], ['u', .6]]],
+    st2: [[['s', .7], ['u', .5], ['o', .5]], [['o', .7, 'f'], ['s', .5], ['x', .65]], [['u', .65], ['s', .5], ['o', .5], ['s', .5]], [['x', .8], ['o', .5]], [['s', .65], ['s', .45], ['u', .5]]] }
 };
 export const BOSSES = { 3: ['butcher', 'cinder', 'pyre'], 6: ['gorak', 'witch', 'mare'], 10: ['firstking', 'warden'], 13: ['hrim', 'deep'], 15: ['gate', 'puppet'], 18: ['skull', 'magus'], 20: ['hollow'] };
 // the tower grows: a climb ends on floor 10 until that has been done once, then on 15, then on 20, where the throne is
@@ -253,7 +257,9 @@ export const ROOMS = {
 };
 // Each win opens the next curse. A curse brings all the ones before it along.
 // what each of the high bosses does that nobody else does
-export const TRICKS = { ice: ['Killing cold', 'Your dodges come back slowly, and a guard held too long freezes.'], twice: ['The echo', 'The last blow of every attack comes twice.'], press: ['No running', 'Dodge a blow you could have parried and he strikes again.'], dark: ['Lights out', 'You only see the glint of the blade.'], heat: ['Furnace', 'Stop hitting him for too long and you burn.'], late: ['Sleight of hand', 'His blows flash later than anyone’s.'], crown: ['Three lives', 'He gets up again. Twice as angry.'] };
+export const TRICKS = { ice: ['Killing cold', 'Your dodges come back slowly, and a guard held too long freezes.'], twice: ['The echo', 'The last blow of every attack comes twice.'], press: ['No running', 'Dodge a blow you could have parried and he strikes again.'], dark: ['Lights out', 'You only see the glint of the blade.'], heat: ['Furnace', 'Stop hitting him for too long and you burn.'], late: ['Sleight of hand', 'Blows that flash later than anyone’s.'], crown: ['Three lives', 'He gets up again. Twice as angry.'] };
+/** which of those tricks a rival has, from floor 11 up */
+export const RIVAL = { heir: 'press', maul: 'twice', archer: 'late', mage: 'ice', fist: 'heat', blade: 'dark' };
 export const CURSES = [
   { n: 'Surging', t: 'Enemies power up far more often, and faster.' },
   { n: 'Onslaught', t: 'Bosses learn a five-hit storm, with little rest after it.' },
