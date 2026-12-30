@@ -62,7 +62,7 @@ const front = {
   archer(T) { px(1, 1, 1.4, 1.4, '#fff'); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283 + T * .9, r = 24 + Math.sin(T * 2 + i) * 4; const x = Math.cos(a) * r, y = 12 + Math.sin(a) * r * .8; px(x, y - 1, 1, 3, '#fff6cc'); px(x - 1, y, 3, 1, '#fff6cc'); } },
   mage(T) { px(-1, 0, 1.6, 1.6, '#fff'); px(2, 0, 1.6, 1.6, '#fff'); for (let i = -3; i < 4; i++) { const h = 7 - Math.abs(i) * 1.4 + Math.sin(T * 3 + i) * .8; px(i * 2 - .5, -5 - h, 1, h, i % 2 ? '#c0b4ec' : '#ffffff'); if (!(i % 2)) px(i * 2 - 1, -6 - h, 2, 2, '#ffd8f8'); } orbit(T, 1); }
 };
-export const EYES = { heir: ['90,235,255', 2, 1], maul: ['255,150,40', 2, 1], archer: ['255,225,140', 0, -3], mage: ['200,150,255', 1, 0], fist: ['255,170,60', 1, -2], blade: ['255,60,150', 1, 0] };
+export const EYES = { heir: ['90,235,255', 2, 1], maul: ['255,150,40', 2, 1], archer: ['255,225,140', 0, -3], mage: ['200,150,255', 1, 0], fist: ['255,170,60', 1, -2], blade: ['255,150,50', 1, 0] };
 const BW = 180, BH = 170, OX = 90, OY = 130; let buf = null, tmp = null;
 /** the whole fighter, every layer, on one small canvas with his feet at OX, OY */
 export function compose(ch, im, src, at, f, T, v = 0, arm = null) {

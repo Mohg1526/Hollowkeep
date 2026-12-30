@@ -185,7 +185,7 @@ export const GOALS = [
 // The opening, one line per picture. The second number is how long it stays up.
 export const INTRO = [['One night a year, the sea gives back a castle.', 6], ['Inside waits a king who will not die.', 5.6], ['Every year, one of your family goes in.', 6.4], ['None of them ever came out.', 3.4], ['Tonight it is your turn.', 6.6]];
 // What the last goal turns each of them into (drawn in royal.js).
-export const ASCENDED = { heir: ['The Hollow King', '90,235,255'], maul: ['Mountainheart', '255,120,30'], archer: ['Seraph', '255,225,140'], mage: ['Nightfall', '190,130,255'], fist: ['The Djinn', '255,140,60'], blade: ['Queen of Knives', '255,90,170'] };
+export const ASCENDED = { heir: ['The Hollow King', '90,235,255'], maul: ['Mountainheart', '255,120,30'], archer: ['Seraph', '255,225,140'], mage: ['Nightfall', '190,130,255'], fist: ['The Djinn', '255,140,60'], blade: ['Dragon Queen', '255,140,50'] };
 // What each of them wears for taking the throne once (drawn in crowned.js).
 export const CROWNED = { heir: 'Knight-Captain', maul: 'High Chief', archer: 'Autumn Stag', mage: 'Oracle', fist: 'Sun Priest', blade: 'Ringleader' };
 // How it ends for each of them: what the hall looks like after, and the lines that go with it.
