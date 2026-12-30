@@ -187,7 +187,7 @@ export const INTRO = [['One night a year, the sea gives back a castle.', 6], ['I
 // What the last goal turns each of them into (drawn in royal.js).
 export const ASCENDED = { heir: ['The Hollow King', '90,235,255'], maul: ['Mountainheart', '255,120,30'], archer: ['Seraph', '255,225,140'], mage: ['Nightfall', '190,130,255'], fist: ['The Djinn', '255,140,60'], blade: ['Dragon Queen', '255,140,50'] };
 // What each of them wears for taking the throne once (drawn in crowned.js).
-export const CROWNED = { heir: 'Knight-Captain', maul: 'High Chief', archer: 'Autumn Stag', mage: 'Oracle', fist: 'Sun Priest', blade: 'Ringleader' };
+export const CROWNED = { heir: 'Knight-Captain', maul: 'High Chief', archer: 'Autumn Stag', mage: 'Oracle', fist: 'Sun Priest', blade: 'Emerald Corsair' };
 // How it ends for each of them: what the hall looks like after, and the lines that go with it.
 export const ENDS = {
   heir: { h: 'The throne is taken', l: ['The hall is quiet. The crown is still warm.', 'It fits. It was always going to fit.', 'Next year, when the castle rises, another heir will come.'] },
