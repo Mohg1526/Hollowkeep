@@ -20,7 +20,7 @@ html,body{height:100%;overflow:hidden;background:#0a0810;color:var(--ink);font:4
 .logo{font:400 clamp(58px,19vw,92px)/.9 'Jacquard 12',serif;color:var(--ink);text-shadow:0 3px #7c1f22,0 6px #2a0d14,0 10px 24px #000}
 h1{font:400 46px/1 'Jacquard 12',serif;text-align:center;text-shadow:0 3px #140c14}h2{font-size:25px;font-weight:400;line-height:1.15}p{color:var(--dim)}.c{text-align:center}.gold{color:var(--gold)}
 button{font:400 24px/1.05 'Jersey 15',monospace;color:var(--ink);background:#2a1d2c;border:0;border-radius:0;min-height:52px;padding:10px 18px;box-shadow:0 0 0 3px #0c070c,inset 0 0 0 3px var(--line);cursor:pointer}
-button:active{transform:translateY(2px)}button:disabled{opacity:.4}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+button:active,button.dn{transform:translateY(2px);filter:brightness(1.25)}.scr.fix{overflow:hidden;touch-action:none}button:disabled{opacity:.4}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .big{width:100%;max-width:340px;min-height:66px;font-size:31px;background:var(--red);box-shadow:0 0 0 3px #0c070c,inset 0 -6px #8c1f22,inset 0 3px #ff7a5e}.big small{display:block;font-size:18px;font-weight:400;margin-top:3px}
 .row{display:flex;gap:12px;width:100%;max-width:340px}.row>button{flex:1}.st{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
 .card{display:flex;gap:14px;align-items:center;width:100%;max-width:400px;text-align:left;padding:13px 14px;min-height:88px;background:#1d141f}.card p{font-size:19px;font-weight:400;margin-top:3px}.card .pi{background-color:#33243680}.card:active{box-shadow:0 0 0 3px #0c070c,inset 0 0 0 3px var(--gold)}.tag{font-size:17px;color:var(--gold);font-weight:400}
