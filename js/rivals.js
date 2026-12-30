@@ -4,7 +4,6 @@ import { SWORDS, CHARS, TRAITS, fits, TOP } from './data.js';
 const own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k), num = (v, a, b) => /^\d{1,6}$/.test(v) && +v >= a && +v <= b;
 export const clean = s => String(s ?? '').normalize('NFC').replace(/[^\p{L}\p{N} ._'’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
 export const newId = () => Array.from({ length: 7 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.random() * 32 | 0]).join('');
-export const s_ = n => /s$/i.test(n) ? n + "'" : n + "'s"; // Jake's, Chris'
 const floor = p => Math.max(1, Math.min(99, p.won && p.d === p.won + 1 ? p.won : p.d)), rank = (a, b) => b.d - a.d || b.won - a.won || a.time - b.time;
 /** one of your own past heirs, in the shape that travels */
 export const mine = (p, id, me) => ({ u: id, by: me, g: p.g, n: clean(p.n), ch: p.ch, look: p.look, tr: p.tr, sw: p.sword.id, sw2: p.sword.id2 || '', lv: Math.min(99, p.sword.lv || 0), d: floor(p), won: p.won || 0, cu: p.cu || 0, k: p.kills || 0, time: Math.min(999999, p.time || 0) });
@@ -33,7 +32,7 @@ export function merge(pals, got, id) {
   const n = {}; const keep = P.sort(rank).filter(r => (n[r.u] = (n[r.u] || 0) + 1) <= 6).slice(0, 60); return { pals: keep, fresh: fresh.filter(r => keep.includes(r)) };
 }
 /** the shape the tower's ghosts have */
-export const spirit = r => ({ name: `${s_(r.by)} ${r.n}`, sword: { id: r.sw, lv: r.lv }, look: r.look, ch: r.ch, depth: r.d, pal: r.u, won: r.won, key: r.u + r.g + r.ch });
+export const spirit = r => ({ name: r.by, sword: { id: r.sw, lv: r.lv }, look: r.look, ch: r.ch, depth: r.d, pal: r.u, won: r.won, key: r.u + r.g + r.ch });
 /** a friend's heir who holds the stairs on this floor, if one got about this far: two in a climb at most, and never the same one twice */
 export const near = (pals, d, met = []) => { if (d < 4 || met.length > 1) return null; const L = pals.filter(r => valid(r) && !met.includes(r.u + r.g + r.ch) && Math.abs(Math.min(19, Math.max(4, r.d)) - d) <= 2); return L.length ? spirit(L[Math.random() * L.length | 0]) : null; };
 /** how much tougher or softer a rival is than a plain ghost on your own floor */
