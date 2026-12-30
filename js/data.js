@@ -203,7 +203,7 @@ export const SKINS = {
 export const GOALS = [
   { id: 'clean', n: 'Not a scratch', t: 'Beat a boss without being hit.', l: 'Ivory', m: ['5a4a5c', 'a894a0', 'e6d8cc', 'fffaf0'], a: ['8a5a1e', 'e0a83c', 'ffe9a0'] },
   { id: 'five', n: 'Clockwork', t: 'Land 5 perfect parries in one fight.', l: 'Brass', m: ['2e1a14', '6e4426', 'b8803a', 'f0c878'], a: ['1c4a4e', '3a9a94', 'a6f0dc'] },
-  { id: 'kin', n: 'Laid to rest', t: 'Beat the ghost of your own last heir.', l: 'Wraith', m: ['1c3a5a', '3c7aa6', '86c8e6', 'e0faff'], a: ['3a5a7a', '8ab8d0', 'ffffff'], glow: '130,215,255' },
+  { id: 'kin', n: 'Laid to rest', t: 'Beat the ghost of your last heir.', l: 'Wraith', m: ['1c3a5a', '3c7aa6', '86c8e6', 'e0faff'], a: ['3a5a7a', '8ab8d0', 'ffffff'], glow: '130,215,255' },
   { id: 'pair', n: 'Better together', t: 'Have two item combos going at once.', l: 'Rose', m: ['4a1230', '962a5a', 'e0608c', 'ffb8cc'], a: ['3a5a2a', '7aa848', 'd8f09a'] },
   { id: 'dry', n: 'Bone dry', t: 'Beat floor 10 without drinking a flask.', l: 'Bone', m: ['241c1c', '5c4c44', 'a89480', 'e8dcc0'], a: ['5a1016', 'a82028', 'f05a4a'] },
   { id: 'first', n: 'The old ways', t: 'Beat floor 10 with the weapon you started with.', l: 'Verdigris', m: ['10302e', '24605a', '4ca08c', '9ee0c0'], a: ['5a2e18', 'b0622c', 'f0a860'] },
@@ -211,7 +211,7 @@ export const GOALS = [
   { id: 'storm', n: 'Eye of the storm', t: 'Parry every blow of a boss Onslaught. Curse 2 or higher.', l: 'Tempest', m: ['12141e', '262c40', '465270', '8694b8'], a: ['a07a10', 'ffd83a', 'fff8c0'], glow: '255,220,80' },
   { id: 'nine', n: 'Clean sweep', t: 'Beat every boss in the tower, over any number of climbs.', l: 'Bloodmoon', m: ['12080c', '2c1018', '54182a', '8c2a3e'], a: ['8a1020', 'f0283c', 'ff9a8a'], glow: '255,50,60' },
   { id: 'deep', n: 'Past the top', t: 'Reach floor 25.', l: 'Starlit', m: ['100c2a', '241c58', '443a96', '8a80e0'], a: ['6a5ab0', 'd0c0ff', 'ffffff'], glow: '170,150,255' },
-  { id: 'four', n: 'Whole family', t: 'Beat floor 10 with all six fighters.', l: 'Royal', m: ['2a0c38', '581c74', '9038b0', 'd888ec'], a: ['9a641a', 'ffcc4a', 'fff4b8'], glow: '255,205,90' },
+  { id: 'four', n: 'The second throne', t: 'Beat floor 15.', l: 'Royal', m: ['2a0c38', '581c74', '9038b0', 'd888ec'], a: ['9a641a', 'ffcc4a', 'fff4b8'], glow: '255,205,90' },
   { id: 'true', n: 'The true heir', t: 'Beat a full climb at Curse 9.', l: 'Ascended', m: ['0a080c', '1a161e', '342c38', '5c5060'], a: ['b06a10', 'ffc83a', 'fffad0'], glow: '255,170,40' }
 ];
 // The opening, one line per picture. The second number is how long it stays up.
