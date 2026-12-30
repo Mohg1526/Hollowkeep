@@ -35,6 +35,6 @@ export function stuck(g, id, x, y, a, n = 7) {
   if (id === 'barbknife') { dot(1, -1, d); dot(1, 2, d); } if (id === 'quillknife') { dot(n, -1, m); dot(n, 2, m); } if (id === 'moonknife') { dot(1, -1, e); dot(2, -1, m); }
 }
 /** where the nth knife sits in one picture of an enemy, measured from his feet: worked out beforehand for every picture, always on his body */
-export const pin = (at, n, i) => { const { o, s } = at.k, c = s[n] || s[0], v = j => { const k = c.charCodeAt(i % 10 * 2 + j); return k - (k > 92 ? 36 : 35) + o[j]; }; return [v(0), v(1)]; };
+export const pin = (at, n, i) => { if (!at.k) return [(i * 7 % 10) - 5, -22 - i * 5 % 14]; const { o, s } = at.k, c = s[n] || s[0], v = j => { const k = c.charCodeAt(i % 10 * 2 + j); return k - (k > 92 ? 36 : 35) + o[j]; }; return [v(0), v(1)]; };
 // how each of the ten leans, by where it went in: high ones level, low ones with the grip up towards her hand
 export const LEAN = [.08, .26, -.12, .34, .02, .42, .16, -.2, .3, -.06];

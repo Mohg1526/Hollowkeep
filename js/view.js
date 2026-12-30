@@ -76,7 +76,7 @@ const PO = {
 /** build the ghost of an old heir: his picture, his sword, seen from the other side */
 export function ghost(G_) {
   const keep = [lookOn, hue, imgs.hero, A.hero, chNow, shine, royal, arm]; lookOn = ''; look(G_.look, G_.sword.id, G_.ch || 'heir'); const im = imgs.hero, at = A.hero, t = document.createElement('canvas'); t.width = im.width; t.height = im.height; const q = t.getContext('2d'); q.translate(t.width, 0); q.scale(-1, 1); q.globalAlpha = .82; q.drawImage(im, 0, 0); q.globalAlpha = 1; q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(110,215,255,.42)'; q.fillRect(0, 0, t.width, t.height);
-  imgs.wraith = t; A.wraith = { a: { ...at.a, walk: at.a.run }, f: at.f.map(f => [t.width - f[0] - f[2], f[1], f[2], f[3], f[2] - f[4] - 15.5, f[5]]) }; for (const k in tints) if (k.startsWith('wraith') || k.startsWith('hero')) delete tints[k];
+  imgs.wraith = t; const src = G_.ch && G_.ch !== 'heir' ? A[G_.ch] : heirAtlas, K = src?.k; A.wraith = { k: K && { o: K.o, s: at.f.map(f => K.s[src.f.indexOf(f)] || K.s[0]) }, a: { ...at.a, walk: at.a.run }, f: at.f.map(f => [t.width - f[0] - f[2], f[1], f[2], f[3], f[2] - f[4] - 15.5, f[5]]) }; for (const k in tints) if (k.startsWith('wraith') || k.startsWith('hero')) delete tints[k];
   [lookOn, hue, imgs.hero, A.hero, chNow, shine, royal, arm] = keep;
 }
 const im0 = ch => ch === 'heir' ? heroes[0] : imgs[ch]; let wasX = 0;
