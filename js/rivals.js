@@ -35,7 +35,7 @@ export function merge(pals, got, id) {
 }
 /** the shape the tower's ghosts have */
 export const spirit = r => ({ name: r.by, sword: { id: r.sw, lv: r.lv }, look: r.look, ch: r.ch, depth: r.d, pal: r.u, won: r.won, key: r.u + r.g + r.ch });
-/** a friend's heir who holds the stairs on this floor, if one got about this far: two in a climb at most, and never the same one twice */
-export const near = (pals, d, met = []) => { if (d < 4 || met.length > 1) return null; const L = pals.filter(r => valid(r) && !met.includes(r.u + r.g + r.ch) && Math.abs(Math.min(19, Math.max(4, r.d)) - d) <= 2); return L.length ? spirit(L[Math.random() * L.length | 0]) : null; };
+/** a friend's heir who holds the stairs on this floor, if one got about this far: one in a climb at most */
+export const near = (pals, d, met = []) => { if (d < 4 || met.length) return null; const L = pals.filter(r => valid(r) && !met.includes(r.u + r.g + r.ch) && Math.abs(Math.min(19, Math.max(4, r.d)) - d) <= 2); return L.length ? spirit(L[Math.random() * L.length | 0]) : null; };
 /** how much tougher or softer a rival is than a plain ghost on your own floor */
 export const grit = (r, d) => Math.max(.82, Math.min(1.3, 1 + .03 * (r - d)));
