@@ -89,20 +89,32 @@ export const SWORDS = {
   frost: { n: 'Winterbite', i: 'SW_frost', d: 11, s: .2, t: 'Cuts chill them. Five cuts freeze them solid, but they must thaw before you can chill them again.' },
   echo: { n: 'Echo blade', i: 'SW_echo', d: 11, s: .2, t: 'Every parry strikes back. Swipe from afar to throw a blade of light.' },
   royal: { n: 'Kingsbane', i: 'SW_royal', d: 12, s: .21, t: 'Perfect parries earn crowns. Each one makes your next finisher 40% stronger.' },
+  saw: { n: 'Ripsaw', i: 'SW_saw', d: 11, s: .2, t: 'Every cut leaves a wound, up to 10. A finisher tears them all open at once.' },
+  dawn: { n: 'Dawn and Dusk', i: 'SW_dawn', d: 11.6, s: .2, t: 'Each parry turns it over. The gold side heals you a little with every cut. The dark side cuts 30% harder.' },
+  rib: { n: 'Giant’s rib', i: 'SW_rib', d: 10.6, s: .25, t: 'Every enemy you have beaten this climb makes it 4% stronger, up to 60%.' },
+  chain: { n: 'Serpent chain', i: 'SW_chain', d: 12, s: .19, t: 'After a dodge, swipe to whip them from afar, even while they wind up.' },
   // the Mauler's hammers
-  quartz: { ch: 'maul', n: 'Crystal maul', i: 'SW_quartz', d: 11.5, s: .3, t: 'A full swing bursts crystals out of the ground. They hit almost twice as hard as other hammers\' bursts.' },
+  quartz: { ch: 'maul', n: 'Crystal maul', i: 'SW_quartz', d: 12.8, s: .3, t: 'A full swing bursts crystals out of the ground. They hit twice as hard as other hammers\' bursts.' },
   forge: { ch: 'maul', as: 'ember', n: 'Forge hammer', i: 'SW_forge', d: 10, s: .3, t: 'Swings set them on fire. A full one makes the ground erupt and burns far hotter.' },
   thunder: { ch: 'maul', as: 'storm', n: 'Thunder drum', i: 'SW_thunder', d: 10, s: .28, t: 'A full swing booms like a drum. Every 3rd wound-up swing calls lightning.' },
   quake: { ch: 'maul', n: 'Earthshaker', i: 'SW_quake', d: 13, s: .36, t: 'Slow to wind up. A full swing throws up stone and smashes a big chunk of their guard.' },
-  gavel: { ch: 'maul', n: 'Judge\'s gavel', i: 'SW_gavel', d: 9.5, s: .22, t: 'Light. Winds up much faster. A full swing brings a giant one down on them.' },
+  gavel: { ch: 'maul', n: 'Judge\'s gavel', i: 'SW_gavel', d: 10.8, s: .22, t: 'Light. Winds up much faster. A full swing brings a giant one down on them.' },
   anvil: { ch: 'maul', as: 'leech', n: 'Soul anvil', i: 'SW_anvil', d: 10, s: .3, t: 'Smashing through a blow heals you, more the longer you wound up. A full swing lets the souls out.' },
+  anchor: { ch: 'maul', n: 'Drowned anchor', i: 'SW_anchor', d: 11, s: .3, t: 'A full swing hooks them, and they stay open 1 second longer.' },
+  bell: { ch: 'maul', n: 'Cathedral bell', i: 'SW_bell', d: 10.5, s: .3, t: 'A full swing rings. A second later the echo hits them again and shakes their guard.' },
+  icemaul: { ch: 'maul', as: 'frost', n: 'Glacier maul', i: 'SW_icemaul', d: 10.5, s: .3, t: 'A full swing chills them to the bone. Their blows come slower until they thaw.' },
+  drakemaul: { ch: 'maul', as: 'ember', n: 'Dragon skull', i: 'SW_drakemaul', d: 11, s: .3, t: 'It remembers the damage you take, and your next full swing breathes it back as fire.' },
   // the Archer's bows
   yew: { ch: 'archer', n: 'Yew bow', i: 'SW_yew', d: 14, s: .22, t: 'The last arrow of a full quiver hits for triple. Fill it up again to ready the next one.' },
   thorn: { ch: 'archer', n: 'Briarwood', i: 'SW_thorn', d: 12.5, s: .22, t: 'Every 4th arrow roots them in vines and leaves them open.' },
-  flint: { ch: 'archer', as: 'ember', n: 'Firebird', i: 'SW_flint', d: 10, s: .22, t: 'Arrows set them on fire, and keep feeding the flames.' },
+  flint: { ch: 'archer', as: 'ember', n: 'Firebird', i: 'SW_flint', d: 10.8, s: .22, t: 'Arrows set them on fire, and keep feeding the flames.' },
   fan: { ch: 'archer', n: 'Threefold bow', i: 'SW_fan', d: 11, s: .26, t: 'Shoots three arrows at once.' },
   siege: { ch: 'archer', n: 'Siege bow', i: 'SW_siege', d: 15, s: .3, t: 'Swipe and keep holding to draw it all the way. Let go to fire a wall breaker.' },
   huntress: { ch: 'archer', as: 'rapier', n: 'Moonhunter', i: 'SW_huntress', d: 12, s: .2, t: 'Carries 8 arrows, and a perfect parry gives back 2.' },
+  harp: { ch: 'archer', n: 'Golden harp', i: 'SW_harp', d: 11.5, s: .22, t: 'Shoot to a steady beat. Every arrow on the beat hits 15% harder than the last, up to 75%.' },
+  skybow: { ch: 'archer', as: 'storm', n: 'Skybreaker', i: 'SW_skybow', d: 11, s: .22, t: 'Arrows stay in them as lightning rods, up to 6. A perfect parry strikes every one.' },
+  crow: { ch: 'archer', n: 'Crow bow', i: 'SW_crow', d: 12, s: .22, t: 'Arrows that hit their guard fly back to you, one at a time.' },
+  icebow: { ch: 'archer', as: 'frost', n: 'Icicle bow', i: 'SW_icebow', d: 10.5, s: .22, t: 'Arrows chill them until they freeze. The next arrow shatters the ice for more than double.' },
   // the Mage's staves
   tide: { ch: 'mage', n: 'Tidecaller', i: 'SW_tide', d: 10, s: .22, t: 'Swipe up, down and sideways in any order: three different elements in a row make a great wave.' },
   sun: { ch: 'mage', as: 'ember', n: 'Sunstaff', i: 'SW_sun', d: 11, s: .22, t: 'Up swipes burn twice as hot. Every 4th one explodes.' },
@@ -110,6 +122,10 @@ export const SWORDS = {
   rod: { ch: 'mage', as: 'storm', n: 'Thunder rod', i: 'SW_rod', d: 12, s: .21, t: 'Sideways swipes charge it. Every 4th calls lightning.' },
   blood: { ch: 'mage', as: 'leech', n: 'Heartstone', i: 'SW_blood', d: 11, s: .22, t: 'Every 3rd hit gives you back 3 health.' },
   reap: { ch: 'mage', n: 'Soul reaper', i: 'SW_reap', d: 12, s: .25, t: 'After you cast a spell, your next 5 hits do double.' },
+  globe: { ch: 'mage', n: 'Star globe', i: 'SW_globe', d: 10.5, s: .22, t: 'Every hit adds a small star that circles you, up to 3. A parry sends them all.' },
+  bloom: { ch: 'mage', n: 'Bloomroot', i: 'SW_bloom', d: 10.5, s: .22, t: 'Hits plant seeds in them, up to 12. Break their guard and every seed blooms.' },
+  hourstaff: { ch: 'mage', n: 'Hourglass staff', i: 'SW_hourstaff', d: 10.5, s: .22, t: 'A perfect parry stops time and leaves them open. The sand needs 8 seconds to run back.' },
+  lantern: { ch: 'mage', n: 'Ghost lantern', i: 'SW_lantern', d: 10.5, s: .22, t: 'The weaker they get, the hotter it burns, up to 50% more.' },
   // the Monk's gloves
   sunfist: { ch: 'fist', n: 'Sun wraps', i: 'SW_sunfist', d: 11, s: .16, t: 'Each special move you land without getting hit makes the next one 10% stronger, up to +50%.' },
   drakefist: { ch: 'fist', as: 'ember', n: 'Dragon fists', i: 'SW_drakefist', d: 10, s: .17, t: 'Special moves set them on fire.' },
@@ -117,13 +133,21 @@ export const SWORDS = {
   boltfist: { ch: 'fist', as: 'storm', n: 'Thunder fists', i: 'SW_boltfist', d: 10, s: .15, t: 'Every special move calls lightning.' },
   snakefist: { ch: 'fist', as: 'leech', n: 'Viper fists', i: 'SW_snakefist', d: 10.5, s: .16, t: 'Getting hit does not break your chain, and special moves give back 2 health.' },
   starfist: { ch: 'fist', n: 'Star fists', i: 'SW_starfist', d: 11.5, s: .19, t: 'Special moves pull at their guard and wear it down.' },
+  jadefist: { ch: 'fist', n: 'Jade fists', i: 'SW_jadefist', d: 8.6, s: .17, t: 'Every special move earns a jade plate, up to 2. A plate takes a third off a blow, then breaks.' },
+  windfist: { ch: 'fist', n: 'Wind wraps', i: 'SW_windfist', d: 10.5, s: .15, t: 'The wind carries your last special move on: the first swipe of it is already done.' },
+  lionfist: { ch: 'fist', n: 'Lion fists', i: 'SW_lionfist', d: 10.4, s: .18, t: 'Your first special move in a fight, and every 4th one after it, roars and leaves them wide open.' },
+  shadefist: { ch: 'fist', as: 'echo', n: 'Shadow hands', i: 'SW_shadefist', d: 10, s: .16, t: 'Shadow hands repeat every special move a moment later, half as hard.' },
   // the Bladekeeper's knives
   nightknife: { ch: 'blade', n: 'Night fangs', i: 'SW_nightknife', d: 11, s: .17, t: 'Rip out all ten at once and they do 25% more.' },
-  poisonknife: { ch: 'blade', n: 'Adder’s kiss', i: 'SW_poisonknife', d: 10, s: .17, t: 'Poisoned. Every knife hurts them for as long as it stays in.' },
-  barbknife: { ch: 'blade', n: 'Bramble hooks', i: 'SW_barbknife', d: 10.5, s: .18, t: 'Barbed. None of them fall out when you get hit.' },
+  poisonknife: { ch: 'blade', n: 'Adder’s kiss', i: 'SW_poisonknife', d: 10.5, s: .17, t: 'Poisoned. Every knife hurts them for as long as it stays in.' },
+  barbknife: { ch: 'blade', n: 'Bramble hooks', i: 'SW_barbknife', d: 12, s: .18, t: 'Barbed. None of them fall out when you get hit.' },
   twinknife: { ch: 'blade', n: 'Hornet twins', i: 'SW_twinknife', d: 10, s: .17, t: 'Sticks in two at a time. Each one does less.' },
   moonknife: { ch: 'blade', n: 'Moon crescents', i: 'SW_moonknife', d: 10.5, s: .17, t: 'Rip them out and up to three fly straight back in.' },
-  quillknife: { ch: 'blade', as: 'ember', n: 'Phoenix quills', i: 'SW_quillknife', d: 10, s: .17, t: 'They heat up. The longer a knife stays in, the more it hurts coming out, up to double.' }
+  quillknife: { ch: 'blade', as: 'ember', n: 'Phoenix quills', i: 'SW_quillknife', d: 11, s: .17, t: 'They heat up. The longer a knife stays in, the more it hurts coming out, up to double.' },
+  iceknife: { ch: 'blade', as: 'frost', n: 'Frost needles', i: 'SW_iceknife', d: 9.5, s: .17, t: 'Every knife chills them. Rip out 6 or more and they freeze.' },
+  flyknife: { ch: 'blade', n: 'Butterfly blades', i: 'SW_flyknife', d: 10.5, s: .17, t: 'Knives you rip out flutter around you. Each one takes 4% off the next blow.' },
+  chainknife: { ch: 'blade', n: 'Chain daggers', i: 'SW_chainknife', d: 11.5, s: .16, t: 'Made for quick yanks. Rip out 4 knives or fewer and they do triple.' },
+  glassknife: { ch: 'blade', n: 'Glass needles', i: 'SW_glassknife', d: 10.8, s: .17, t: 'They shatter when you rip them out, and the pieces wear down their guard.' }
 };
 // What each fighter starts with, and what they call it
 export const START = { heir: 'heir', maul: 'quartz', archer: 'yew', mage: 'tide', fist: 'sunfist', blade: 'nightknife' }, ARM = { heir: ['sword', 'A sword', 'swords'], maul: ['hammer', 'A hammer', 'hammers'], archer: ['bow', 'A bow', 'bows'], mage: ['staff', 'A staff', 'staves'], fist: ['gloves', 'New gloves', 'gloves'], blade: ['knives', 'New knives', 'knives'] };
@@ -131,16 +155,22 @@ export const armsOf = ch => Object.keys(SWORDS).filter(k => (SWORDS[k].ch || 'he
 /** the same find, made for another fighter's hands */
 export const fits = (id, ch) => { const L = armsOf(ch); if (L.includes(id)) return id; const o = armsOf(SWORDS[id]?.ch || 'heir').indexOf(id); return o < 1 ? L[0] : L[1 + o % (L.length - 1)]; };
 // The Monk's special moves: the swipes, in order (S is either side), what it is called, and how hard it hits. Three for every pair of gloves and one of their own.
-export const MOVES = { base: [{ q: 'SSS', n: 'Palm rush', d: 1.7 }, { q: 'UUS', n: 'Uppercut', d: 2.9, lift: 1 }, { q: 'DDS', n: 'Low sweep', d: 2.4, po: 6 }], sunfist: { q: 'UDS', n: 'Sunburst', d: 3.6 }, drakefist: { q: 'SUD', n: 'Dragon’s breath', d: 3, fire: 2 }, icefist: { q: 'DSU', n: 'Ice fan', d: 3, cold: 2 }, boltfist: { q: 'USU', n: 'Storm palm', d: 3.1, zap: 2 }, snakefist: { q: 'SDU', n: 'Viper bite', d: 2.9, bite: 4 }, starfist: { q: 'DUDS', n: 'Black hole', d: 4.6, po: 10 } };
+export const MOVES = { base: [{ q: 'SSS', n: 'Palm rush', d: 1.7 }, { q: 'UUS', n: 'Uppercut', d: 2.9, lift: 1 }, { q: 'DDS', n: 'Low sweep', d: 2.4, po: 6 }], sunfist: { q: 'UDS', n: 'Sunburst', d: 3.6 }, drakefist: { q: 'SUD', n: 'Dragon’s breath', d: 3, fire: 2 }, icefist: { q: 'DSU', n: 'Ice fan', d: 3, cold: 2 }, boltfist: { q: 'USU', n: 'Storm palm', d: 3.1, zap: 2 }, snakefist: { q: 'SDU', n: 'Viper bite', d: 2.9, bite: 4 }, starfist: { q: 'DUDS', n: 'Black hole', d: 4.6, po: 10 }, jadefist: { q: 'DUS', n: 'Jade mountain', d: 3.1, po: 4 }, windfist: { q: 'SDS', n: 'Cyclone', d: 2.8 }, lionfist: { q: 'USD', n: 'Lion’s roar', d: 3.3 }, shadefist: { q: 'DSD', n: 'Hundred hands', d: 3 } };
 // Two finishers for every weapon: name, seconds it lasts, second the big blow lands. The moves themselves are in finish.js.
 export const FIN = {
   heir: [['Oathkeeper', 1.2, .78], ['Four Winds', 1.3, .86]], rapier: [['Hundred Needles', 1.3, .97], ['The Last Word', 1.25, .8]], cleaver: [['Guillotine', 1.25, .76], ['Carve', 1.4, .98]], ember: [['Firestorm', 1.15, .73], ['Phoenix Rise', 1.25, .44]], storm: [['Skyfall', 1.2, .84], ['Thunderstep', 1.25, .94]],
   leech: [['Red Harvest', 1.3, .92], ['Impale', 1.25, .94]], glass: [['Shatter', 1.15, .84], ['Hall of Mirrors', 1.1, .7]], frost: [['Winter Grave', 1.2, .66], ['Stillness', 1.2, .74]], echo: [['Thrice Told', 1.3, .95], ['Bell Toll', 1.25, .9]], royal: [['Judgement', 1.25, .82], ['Crownfall', 1.3, .94]],
   quartz: [['Geode', 1.3, .82], ['Mountain Heart', 1.45, 1]], forge: [['Hammerfall', 1.25, .8], ['White Heat', 1.45, 1.04]], thunder: [['Thunderclap', 1.25, .8], ['Drum Roll', 1.45, 1.08]], quake: [['Landslide', 1.4, .96], ['Aftershock', 1.4, .74]], gavel: [['Case Closed', 1.2, .8], ['Order! Order!', 1.4, 1.04]], anvil: [['Soul Splitter', 1.35, .9], ['Last Toll', 1.45, 1.02]],
   yew: [['The Long Goodbye', 1.2, .8], ['Last Light', 1.35, .84]], thorn: [['Briar Crown', 1.3, .86], ['Overgrown', 1.35, .9]], flint: [['Burning Sky', 1.4, .98], ['Firebird Rising', 1.35, .84]], fan: [['Full Quiver', 1.4, 1], ['Threefold Fall', 1.25, .82]], siege: [['Wall Breaker', 1.35, .92], ['The Sky Falls', 1.4, 1.02]], huntress: [['Silver Rain', 1.4, 1], ['Moonshot', 1.35, .92]],
-  tide: [['Tidefall', 1.5, .98], ['Undertow', 1.35, .82]], sun: [['High Noon', 1.5, .98], ['Sunburst', 1.35, .9]], rime: [['Glacier', 1.3, .7], ['First Snow', 1.4, .96]], rod: [['Skybreaker', 1.35, .9], ['Chain Lightning', 1.35, 1]], blood: [['Red Tide', 1.35, .82], ['Heartstopper', 1.3, .86]], reap: [['Harvest', 1.25, .74], ['Last Rites', 1.35, .96]],
+  tide: [['Tidefall', 1.5, .98], ['Undertow', 1.35, .82]], sun: [['High Noon', 1.5, .98], ['Sunburst', 1.35, .9]], rime: [['Glacier', 1.3, .7], ['First Snow', 1.4, .96]], rod: [['Sky Splitter', 1.35, .9], ['Chain Lightning', 1.35, 1]], blood: [['Red Tide', 1.35, .82], ['Heartstopper', 1.3, .86]], reap: [['Harvest', 1.25, .74], ['Last Rites', 1.35, .96]],
   sunfist: [['Daybreak', 1.3, .86], ['Hundred Hands', 1.45, 1.08]], drakefist: [['Dragon’s Maw', 1.3, .84], ['Rising Dragon', 1.35, .72]], icefist: [['Avalanche', 1.35, .9], ['Cold Snap', 1.3, .92]], boltfist: [['Sky Hammer', 1.35, .88], ['Ride the Lightning', 1.35, 1]], snakefist: [['Coil and Strike', 1.3, .9], ['Nest of Vipers', 1.4, 1.02]], starfist: [['Event Horizon', 1.45, 1.06], ['Falling Star', 1.35, .86]],
-  nightknife: [['Curtain Call', 1.35, .94], ['Heartseeker', 1.25, .84]], poisonknife: [['Last Kiss', 1.3, .9], ['Snake Pit', 1.4, 1]], barbknife: [['Thorn Bush', 1.35, .92], ['Tear Loose', 1.3, .88]], twinknife: [['The Swarm', 1.4, 1.02], ['Double Cross', 1.25, .86]], moonknife: [['Full Circle', 1.35, .96], ['Eclipse', 1.4, 1]], quillknife: [['Firedance', 1.4, 1], ['Ashfall', 1.35, .9]]
+  nightknife: [['Curtain Call', 1.35, .94], ['Heartseeker', 1.25, .84]], poisonknife: [['Last Kiss', 1.3, .9], ['Snake Pit', 1.4, 1]], barbknife: [['Thorn Bush', 1.35, .92], ['Tear Loose', 1.3, .88]], twinknife: [['The Swarm', 1.4, 1.02], ['Double Cross', 1.25, .86]], moonknife: [['Full Circle', 1.35, .96], ['Eclipse', 1.4, 1]], quillknife: [['Firedance', 1.4, 1], ['Ashfall', 1.35, .9]],
+  saw: [['Tear Down', 1.35, 0.98], ['The Mill', 1.4, 1.02]], dawn: [['Daybreak Cut', 1.35, 0.92], ['Nightfall Cut', 1.3, 0.88]], rib: [['Bone Breaker', 1.3, 0.82], ['Grave Marker', 1.4, 0.96]], chain: [['Constrictor', 1.4, 1.02], ['Whirlpool', 1.35, 0.96]],
+  anchor: [['Man Overboard', 1.45, 1.02], ['Dead Weight', 1.35, 0.86]], bell: [['Midnight', 1.45, 1.04], ['Ring of Bronze', 1.35, 0.86]], icemaul: [['Whiteout', 1.4, 0.94], ['Icebreaker', 1.35, 0.92]], drakemaul: [['Last Breath', 1.45, 1], ['Jaws', 1.3, 0.84]],
+  harp: [['Final Chord', 1.45, 1.06], ['Lullaby', 1.4, 0.98]], skybow: [['Stormfront', 1.4, 1], ['Direct Hit', 1.3, 0.84]], crow: [['Murder of Crows', 1.45, 1.04], ['Nevermore', 1.3, 0.86]], icebow: [['Hailstorm', 1.4, 1], ['Deep Winter', 1.35, 0.94]],
+  globe: [['Alignment', 1.4, 1], ['Supernova', 1.45, 1.04]], bloom: [['Full Bloom', 1.45, 1.02], ['Petal Storm', 1.4, 1]], hourstaff: [['Out of Time', 1.45, 1.06], ['Sandfall', 1.4, 0.96]], lantern: [['Lights Out', 1.35, 0.94], ['Ghost March', 1.45, 1.04]],
+  jadefist: [['Jade Mountain', 1.35, 0.88], ['Temple Gate', 1.4, 1]], windfist: [['Eye of the Storm', 1.45, 1.04], ['Hurricane Kick', 1.35, 0.96]], lionfist: [['King’s Roar', 1.35, 0.88], ['Pounce', 1.3, 0.86]], shadefist: [['Many Hands', 1.45, 1.06], ['Swallowed Whole', 1.4, 1]],
+  iceknife: [['Frozen Garden', 1.4, 1], ['Cold Shoulder', 1.3, 0.88]], flyknife: [['Metamorphosis', 1.45, 1.04], ['Kaleidoscope', 1.4, 0.98]], chainknife: [['Tug of War', 1.4, 1.02], ['Chain Dance', 1.4, 1]], glassknife: [['Stained Glass', 1.4, 1], ['Thousand Cuts', 1.35, 0.96]]
 };
 // The colours a sword throws: sparks, light, the sweep of the blade
 export const HUE = {
@@ -150,7 +180,13 @@ export const HUE = {
   yew: [['#fffbe0', '#ffe58a', '#d99a3a'], '255,230,150', '#fff1a0'], thorn: [['#f0ffc0', '#a8f05a', '#3f9a3a'], '160,240,90', '#c8f07a'], flint: [['#fff3a8', '#ffb02e', '#e8431c'], '255,140,50', '#ffb04a'], fan: [['#ffffff', '#ffe9a0', '#e8a52a'], '255,235,160', '#fff2c0'], siege: [['#ffffff', '#d0dcf0', '#8fa2c4'], '210,225,255', '#e8eef8'], huntress: [['#ffffff', '#e2ccff', '#8a6ad0'], '200,170,255', '#e2ccff'],
   tide: [['#e8ffff', '#6de6f2', '#3f7ac8'], '110,220,255', '#8ff0ff'], sun: [['#fff3a8', '#ffb02e', '#e8581c'], '255,170,60', '#ffc83a'], rime: [['#ffffff', '#c8f0ff', '#5aa8e0'], '170,225,255', '#c8f0ff'], rod: [['#ffffff', '#ffe75a', '#a070e0'], '215,180,255', '#ffe75a'], blood: [['#ffc0c8', '#ff4a60', '#9a1830'], '255,70,90', '#ff6a7a'], reap: [['#f0fff0', '#9cf0b8', '#2f8a70'], '130,240,180', '#b8ffcc'],
   sunfist: [['#ffffff', '#ffe88a', '#ffb83a'], '255,215,110', '#fff0b0'], drakefist: [['#fff8d0', '#ffd84a', '#ff5a1e'], '255,120,40', '#ff9a3a'], icefist: [['#ffffff', '#b0f0ff', '#5ab8ff'], '130,205,255', '#b0f0ff'], boltfist: [['#ffffff', '#fff48a', '#8a6aff'], '200,180,255', '#ffe85e'], snakefist: [['#f8ffd0', '#c0ff5a', '#3ab84a'], '130,240,90', '#b8ff5a'], starfist: [['#ffffff', '#ff9aff', '#b04aff'], '190,90,255', '#e08aff'],
-  nightknife: [['#fbeaff', '#d79bff', '#9a4cf0'], '190,110,255', '#e0b4ff'], poisonknife: [['#e4ffa0', '#a8ff5a', '#1fa04a'], '130,240,80', '#c0ff7a'], barbknife: [['#ffc0a0', '#f04a48', '#a81c30'], '255,80,70', '#ff8a7a'], twinknife: [['#fffbd0', '#ffe04a', '#f0a81a'], '255,215,80', '#fff08a'], moonknife: [['#ffffff', '#b8ecff', '#5aa8f0'], '150,215,255', '#d8f4ff'], quillknife: [['#fff4b0', '#ffb42e', '#f0581a'], '255,150,50', '#ffc84a']
+  nightknife: [['#fbeaff', '#d79bff', '#9a4cf0'], '190,110,255', '#e0b4ff'], poisonknife: [['#e4ffa0', '#a8ff5a', '#1fa04a'], '130,240,80', '#c0ff7a'], barbknife: [['#ffc0a0', '#f04a48', '#a81c30'], '255,80,70', '#ff8a7a'], twinknife: [['#fffbd0', '#ffe04a', '#f0a81a'], '255,215,80', '#fff08a'], moonknife: [['#ffffff', '#b8ecff', '#5aa8f0'], '150,215,255', '#d8f4ff'], quillknife: [['#fff4b0', '#ffb42e', '#f0581a'], '255,150,50', '#ffc84a'],
+  saw: [['#ffffff', '#ff7a6a', '#a82a2a'], '255,110,90', '#ffc0b0'], dawn: [['#fffbe0', '#ffd45a', '#8a5ae8'], '255,215,120', '#ffe9a0'], rib: [['#fffbe8', '#e4d8b4', '#a8946c'], '245,230,190', '#fff4d0'], chain: [['#eaffff', '#5ad0c0', '#1f7a78'], '110,235,215', '#8af0e0'],
+  anchor: [['#ffffff', '#a8c8e8', '#5a7aa0'], '150,195,240', '#c8e0f8'], bell: [['#fff6d0', '#ffd45a', '#c8862a'], '255,215,110', '#ffe9a8'], icemaul: [['#ffffff', '#a8e8ff', '#4a9ae8'], '140,215,255', '#c8f4ff'], drakemaul: [['#fff0a0', '#ff9a3a', '#c8381c'], '255,130,50', '#ffc070'],
+  harp: [['#ffffff', '#ffe08a', '#e0a030'], '255,225,130', '#fff0b0'], skybow: [['#ffffff', '#fff48a', '#6a78f0'], '190,190,255', '#fff48a'], crow: [['#f0e8ff', '#b89ae8', '#4a3478'], '170,130,240', '#c8b0f0'], icebow: [['#ffffff', '#c8f4ff', '#5aa8f0'], '150,220,255', '#d8f8ff'],
+  globe: [['#ffffff', '#ffe08a', '#8a7af0'], '190,180,255', '#e0d8ff'], bloom: [['#ffffff', '#ffb0d8', '#e8589c'], '255,150,205', '#ffd0e8'], hourstaff: [['#ffffff', '#fff0b0', '#e8b84a'], '255,230,150', '#fff0b8'], lantern: [['#f0fff0', '#a0ffb0', '#2ac07a'], '110,255,160', '#b8ffc8'],
+  jadefist: [['#ffffff', '#a8ffc8', '#2ab870'], '110,240,165', '#c0ffd8'], windfist: [['#ffffff', '#c8fafa', '#5ab8c8'], '170,240,245', '#e0ffff'], lionfist: [['#ffffff', '#ffd85a', '#ff8a1a'], '255,190,70', '#ffe48a'], shadefist: [['#f0d8ff', '#b07af0', '#4a2a80'], '150,90,240', '#c8a0ff'],
+  iceknife: [['#ffffff', '#b0ecff', '#5ab0f0'], '140,215,255', '#c8f4ff'], flyknife: [['#fff0ff', '#ff9ad8', '#b04ae0'], '255,140,220', '#ffc0e8'], chainknife: [['#ffffff', '#c8d0e0', '#7a86a4'], '200,215,245', '#e8eef8'], glassknife: [['#ffffff', '#c0ffe8', '#5ac8b0'], '150,255,225', '#d8fff4']
 };
 export const RINGS = {
   heart: { n: 'Ruby heart', i: 'I_Ruby', t: 'Every fight you win gives you 3 more health for the rest of the climb.' }, stone: { n: 'Whetstone', i: 'I_Rock05', t: 'Weapon damage +18%.' }, cat: { n: 'Cat\'s eye', i: 'I_Opal', t: 'The first blow of every attack comes slower.' },
@@ -253,30 +289,30 @@ export const SKIN_NAMES = { heir: LOOKS.map(l => l[0]), maul: ['Glacier', 'Ember
 export const COMBOS = {
   wildfire: { n: 'Wildfire', t: 'Breaking a guard sets off a huge blast.', a: ['sword:ember', 'cinder', 'powder'], b: ['sword:storm', 'coil', 'powder', 'spell:bolt', 'spell:flame'] },
   steam: { n: 'Scalding frost', t: 'Burning a chilled enemy stops their attack, once every 8 seconds.', a: ['sword:frost', 'shard'], b: ['cinder', 'tinder', 'sword:ember', 'spell:flame', 'coal'] },
-  oath: { n: 'Blood oath', t: 'Once a fight, below a third of your health, you drain 20 of theirs.', a: ['blood', 'sword:leech'], b: ['rage', 'locket', 'collar', 'sword:barbknife'] },
-  block: { n: 'The block', t: 'After a finisher, their guard is already half broken.', a: ['axe', 'spell:bomb', 'sword:starfist'], b: ['glassh', 'weight', 'tusk', 'ameth', 'sword:quake', 'sword:siege', 'sword:thorn'] },
-  ghost: { n: 'Untouchable', t: 'Every 3rd perfect dodge leaves them wide open.', a: ['feather', 'coil', 'wing', 'spell:ward'], b: ['crown', 'clover', 'locket'] },
+  oath: { n: 'Blood oath', t: 'Once a fight, below a third of your health, you drain 20 of theirs.', a: ['blood', 'sword:leech', 'sword:dawn'], b: ['rage', 'locket', 'collar', 'sword:barbknife'] },
+  block: { n: 'The block', t: 'After a finisher, their guard is already half broken.', a: ['axe', 'spell:bomb', 'sword:starfist', 'sword:saw', 'sword:bloom', 'sword:lionfist', 'sword:glassknife'], b: ['glassh', 'weight', 'tusk', 'ameth', 'sword:quake', 'sword:siege', 'sword:thorn', 'sword:anchor'] },
+  ghost: { n: 'Untouchable', t: 'Every 3rd perfect dodge leaves them wide open.', a: ['feather', 'coil', 'wing', 'spell:ward', 'sword:chain'], b: ['crown', 'clover', 'locket', 'sword:jadefist', 'sword:flyknife'] },
   bramble: { n: 'Wall of thorns', t: 'Blocking wears down their guard too.', a: ['thorn'], b: ['buckler', 'iron', 'shell'] },
   mass: { n: 'Dark mass', t: 'Casting a spell gives back a dodge and 6 health.', a: ['choir', 'ink'], b: ['heart', 'phoenix', 'bread', 'meat'] },
-  keen: { n: 'Keen eye', t: 'Every perfect parry makes you 1% stronger for the rest of the climb, up to 30%.', a: ['cat', 'spy', 'jade'], b: ['riposte', 'stone', 'sword:rapier', 'mirror', 'sword:echo', 'sword:twinknife'] },
+  keen: { n: 'Keen eye', t: 'Every perfect parry makes you 1% stronger for the rest of the climb, up to 30%.', a: ['cat', 'spy', 'jade'], b: ['riposte', 'stone', 'sword:rapier', 'mirror', 'sword:echo', 'sword:twinknife', 'sword:harp', 'sword:skybow', 'sword:hourstaff'] },
   shatter: { n: 'Shatter', t: 'Your hits do double to a frozen enemy.', a: ['shard', 'sword:frost'], b: ['tusk', 'sting', 'sword:cleaver', 'riposte'] },
   feast: { n: 'Feast', t: 'Below a third of your health, flasks heal double.', a: ['cap'], b: ['bread', 'meat', 'phoenix'] },
-  ambush: { n: 'Ambush', t: 'Hits that do double or triple wear down their guard.', a: ['mirror', 'ball', 'spell:hymn', 'sword:glass', 'sword:fan'], b: ['paw', 'sting', 'stone', 'sword:yew'] },
-  still: { n: 'Out of time', t: 'Slowed enemies take 25% more from your hits.', a: ['tent', 'locket', 'spell:slow'], b: ['spy', 'cat', 'jade', 'coil', 'sword:rapier'] },
+  ambush: { n: 'Ambush', t: 'Hits that do double or triple wear down their guard.', a: ['mirror', 'ball', 'spell:hymn', 'sword:glass', 'sword:fan'], b: ['paw', 'sting', 'stone', 'sword:yew', 'sword:crow', 'sword:lantern', 'sword:windfist', 'sword:chainknife'] },
+  still: { n: 'Out of time', t: 'Slowed enemies take 25% more from your hits.', a: ['tent', 'locket', 'spell:slow'], b: ['spy', 'cat', 'jade', 'coil', 'sword:rapier', 'sword:bell', 'sword:hourstaff'] },
   inferno: { n: 'Inferno', t: 'Fire burns on them twice as long.', a: ['coal', 'cinder'], b: ['dragon', 'cinder', 'powder', 'sword:ember', 'tinder', 'spell:flame'] },
-  arcana: { n: 'Deep magic', t: 'Every 3rd spell in a fight gives you all your magic back.', a: ['ink', 'sapph', 'sword:reap'], b: ['ameth', 'choir', 'sword:tide'] },
+  arcana: { n: 'Deep magic', t: 'Every 3rd spell in a fight gives you all your magic back.', a: ['ink', 'sapph', 'sword:reap'], b: ['ameth', 'choir', 'sword:tide', 'sword:globe'] },
   fort: { n: 'Fortress', t: 'When your shell takes a blow, they stagger.', a: ['shell'], b: ['collar', 'buckler', 'weight'] },
-  perfect: { n: 'Untouched', t: 'At full health, finishers do 40% more.', a: ['diam', 'sword:royal'], b: ['leaf', 'crown', 'trophy', 'heart', 'sword:sunfist'] },
+  perfect: { n: 'Untouched', t: 'At full health, finishers do 40% more.', a: ['diam', 'sword:royal', 'sword:lantern'], b: ['leaf', 'crown', 'trophy', 'heart', 'sword:sunfist', 'sword:saw'] },
   plague: { n: 'Plague', t: 'Poisoned enemies do 25% less damage.', a: ['spell:tox', 'sword:poisonknife'], b: ['collar', 'thorn', 'sting', 'clover'] },
-  heaven: { n: 'Heavenfall', t: 'Falling stars and blades wear down twice as much guard.', a: ['spell:comet', 'spell:rain'], b: ['powder', 'weight', 'ball', 'iron', 'sword:quartz', 'sword:storm'] },
-  glacier: { n: 'Deep freeze', t: 'The frozen stay frozen 1 second longer.', a: ['spell:blizz', 'shard'], b: ['shard', 'sword:frost', 'cat'] },
-  thief: { n: 'Master thief', t: 'Every boss leaves you one more trinket.', a: ['key', 'clover'], b: ['map', 'clover', 'foxt', 'heart'] },
-  dancer: { n: 'Dancer', t: 'With every dodge ready, your hits do 20% more.', a: ['wing', 'feather'], b: ['feather', 'glassh', 'tent', 'spell:tidew', 'sword:moonknife', 'sword:gavel'] },
-  game: { n: 'Big game', t: 'Stop a charged attack and they stay open 1 second longer.', a: ['eye'], b: ['trophy', 'tusk', 'powder', 'stone', 'sword:quake', 'sword:siege', 'sword:thorn'] },
-  martyr: { n: 'Martyr', t: 'Below a third of your health, your collar hurts them three times as much.', a: ['collar'], b: ['rage', 'phoenix', 'locket', 'sword:barbknife', 'sword:glass'] },
-  pair: { n: 'Two shadows', t: 'Your shadow twin hits twice as hard.', a: ['spell:twin'], b: ['paw', 'mirror', 'choir', 'sword:echo', 'sword:twinknife'] },
-  well: { n: 'Overflowing', t: 'Everything that heals you heals 30% more.', a: ['spell:mendl', 'spell:grasp'], b: ['cap', 'blood', 'heart', 'sword:leech'] },
-  statue: { n: 'Living statue', t: 'While your skin is stone, blows that hit you wear down their guard.', a: ['spell:skin'], b: ['shell', 'iron', 'buckler'] }
+  heaven: { n: 'Heavenfall', t: 'Falling stars and blades wear down twice as much guard.', a: ['spell:comet', 'spell:rain'], b: ['powder', 'weight', 'ball', 'iron', 'sword:quartz', 'sword:storm', 'sword:bell', 'sword:glassknife', 'sword:bloom'] },
+  glacier: { n: 'Deep freeze', t: 'The frozen stay frozen 1 second longer.', a: ['spell:blizz', 'shard'], b: ['shard', 'sword:frost', 'cat', 'sword:icemaul', 'sword:icebow', 'sword:iceknife'] },
+  thief: { n: 'Master thief', t: 'Every boss leaves you one more trinket.', a: ['key', 'clover'], b: ['map', 'clover', 'foxt', 'heart', 'sword:rib', 'sword:crow'] },
+  dancer: { n: 'Dancer', t: 'With every dodge ready, your hits do 20% more.', a: ['wing', 'feather'], b: ['feather', 'glassh', 'tent', 'spell:tidew', 'sword:moonknife', 'sword:gavel', 'sword:chain', 'sword:harp', 'sword:windfist', 'sword:chainknife'] },
+  game: { n: 'Big game', t: 'Stop a charged attack and they stay open 1 second longer.', a: ['eye'], b: ['trophy', 'tusk', 'powder', 'stone', 'sword:quake', 'sword:siege', 'sword:thorn', 'sword:rib', 'sword:anchor', 'sword:lionfist'] },
+  martyr: { n: 'Martyr', t: 'Below a third of your health, your collar hurts them three times as much.', a: ['collar'], b: ['rage', 'phoenix', 'locket', 'sword:barbknife', 'sword:glass', 'sword:drakemaul'] },
+  pair: { n: 'Two shadows', t: 'Your shadow twin hits twice as hard.', a: ['spell:twin'], b: ['paw', 'mirror', 'choir', 'sword:echo', 'sword:twinknife', 'sword:globe', 'sword:shadefist'] },
+  well: { n: 'Overflowing', t: 'Everything that heals you heals 30% more.', a: ['spell:mendl', 'spell:grasp'], b: ['cap', 'blood', 'heart', 'sword:leech', 'sword:dawn'] },
+  statue: { n: 'Living statue', t: 'While your skin is stone, blows that hit you wear down their guard.', a: ['spell:skin'], b: ['shell', 'iron', 'buckler', 'sword:jadefist', 'sword:flyknife'] }
 };
 // Something odd about the fight behind a door
 export const TWISTS = {

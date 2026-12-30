@@ -3,7 +3,9 @@
 //     extras: m mirrored, r0/r1 spin, hide, ghost = afterimages, e = 'in' | 'out' | 'io'
 // cu: things that happen on the way, [time, what]. hit: what the killing blow looks like (its time is in data.js).
 const pi = Math.PI, at_ = [[-5, -6], [4, 9], [-7, 14], [2, -15], [7, 1], [-2, 4], [-8, -12], [6, -8], [0, 20], [-3, -21]]; // where thrown knives land
+import { MORE } from './finish2.js';
 export const FINS = {
+  ...MORE,
   heir: [{
     tr: [[0, 'combo', 1, 2, -48, -46, 0, 0], [.2, 'jup', 0, 2, -46, -38, 0, -46, { e: 'out', ghost: 1 }], [.44, 'combo', 3, 3, -38, -34, -46, -52, { e: 'out' }], [.68, 'combo', 3, 3, -34, -34, -52, 0, { e: 'in', ghost: 1 }], [.78, 'combo', 4, 7, -34, -36, 0, 0]],
     cu: [[.2, X => { X.dust(-46); X.snd('swing', .8); }]], hit: X => { X.cut(0, 0, 1.45, 120, 11); X.ring(-6, 60); X.dust(-6, 26); }
