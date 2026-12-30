@@ -1,5 +1,6 @@
 // The Curse 9 skins. Not a new colour: each fighter turns into something else, with moving parts drawn around every frame.
 import { PAL, behind, over, on } from './crowned.js';
+import './themed.js';
 export const ROYAL = 17;
 const P = {
   heir: 'a02018:1d1926 550f0a:100c16 300f0a:09070e cf4521:383046 df7e27:a86c18 f0d71e:ffd860 e3936b:3f4e60 f5dda6:6a8098 ad5b40:262f3e',

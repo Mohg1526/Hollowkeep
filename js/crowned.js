@@ -7,11 +7,11 @@ export const PAL = {
   mage2: '1e1573:e8dfcf 17094e:b8a490 1e478a:cdbba4 4178c2:c07828 6de6f2:f0c040 e9c129:e8dfcf 614414:b8a490'
 };
 let q = null; export const on = c => { q = c; };
-const px = (x, y, w, h, c) => { q.fillStyle = c; q.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
-const rows = (x, y, s, C) => s.forEach((r, j) => [...r].forEach((k, i) => { if (C[k]) px(x + i, y + j, 1, 1, C[k]); }));
-const dots = (P, c) => P.forEach(([x, y, w = 1]) => px(x, y, w, 1, c));
+export const px = (x, y, w, h, c) => { q.fillStyle = c; q.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+export const rows = (x, y, s, C) => s.forEach((r, j) => [...r].forEach((k, i) => { if (C[k]) px(x + i, y + j, 1, 1, C[k]); }));
+export const dots = (P, c) => P.forEach(([x, y, w = 1]) => px(x, y, w, 1, c));
 // a flat shape that swings from the shoulders: T is time, v is how fast he runs
-const cloth = (P, c, T, v, h) => { let a = 99, b = -99; for (const p of P) { a = Math.min(a, p[1]); b = Math.max(b, p[1]); } for (let y = a; y < b; y++) { const X = [], u = Math.max(0, y - 6) / h, s = Math.sin(T * 2.4 - y * .13) * 1.5 * u - Math.max(0, v) * 7 * u; P.forEach((p, i) => { const r = P[(i + 1) % P.length], Y = y + .5; if ((p[1] <= Y) !== (r[1] <= Y)) X.push(p[0] + (Y - p[1]) / (r[1] - p[1]) * (r[0] - p[0])); }); X.sort((m, n) => m - n); for (let k = 0; k + 1 < X.length; k += 2) { const l = Math.round(X[k] + s); px(l, y, Math.round(X[k + 1] + s) - l, 1, c); } } };
+export const cloth = (P, c, T, v, h) => { let a = 99, b = -99; for (const p of P) { a = Math.min(a, p[1]); b = Math.max(b, p[1]); } for (let y = a; y < b; y++) { const X = [], u = Math.max(0, y - 6) / h, s = Math.sin(T * 2.4 - y * .13) * 1.5 * u - Math.max(0, v) * 7 * u; P.forEach((p, i) => { const r = P[(i + 1) % P.length], Y = y + .5; if ((p[1] <= Y) !== (r[1] <= Y)) X.push(p[0] + (Y - p[1]) / (r[1] - p[1]) * (r[0] - p[0])); }); X.sort((m, n) => m - n); for (let k = 0; k + 1 < X.length; k += 2) { const l = Math.round(X[k] + s); px(l, y, Math.round(X[k + 1] + s) - l, 1, c); } } };
 const LEAF = { y: '#ecb43c', o: '#d8642a', r: '#a02c1c' };
 export const behind = {
   heir2(T, v) { cloth([[-7, 4], [3, 4], [4, 33], [-3, 35], [-13, 34], [-16, 31], [-11, 14]], '#64131f', T, v, 30); cloth([[-8, 5], [-4, 5], [-8, 34], [-13, 34], [-16, 31], [-11, 14]], '#981f2c', T, v, 30); cloth([[-9, 9], [-8, 9], [-12, 33], [-14, 32]], '#c23a3c', T, v, 30); },

@@ -1,7 +1,7 @@
 // Draws the duel. The world is 156 units wide with the floor at y = 0 (up is negative).
 import { VEC } from './fight.js';
 import { ROYAL, ANCHOR, EYES, recolour, compose } from './royal.js';
-import { WON } from './crowned.js';
+import { layer } from './themed.js';
 import { ASCENDED, INTRO, GOALS, LOOKS, SKINS, SWORDS, SPELLS, HUE, FIN, START } from './data.js';
 import { FINS, pose } from './finish.js';
 export const W = 156; const HX = 34, GB = 262;
@@ -28,7 +28,7 @@ function finery(t, q, d, ch, F_) {
 /** put an outfit on whatever is drawn on this canvas */
 function outfit(t, ch, n) {
   if (!n) return t; const q = t.getContext('2d'), d = q.getImageData(0, 0, t.width, t.height), p = d.data;
-  if (n === ROYAL) return recolour(t, ch); if (n === WON) return recolour(t, ch + 2); if (n > 5) return finery(t, q, d, ch, GOALS[n - 6] || GOALS[0]);
+  if (n === ROYAL) return recolour(t, ch); if (layer(n, ch)) return recolour(t, layer(n, ch)); if (n > 5) return finery(t, q, d, ch, GOALS[n - 6] || GOALS[0]);
   if (ch !== 'heir') { const L = SKINS[ch], hex = s => s.split(' ').map(h => parseInt(h, 16)), to = hex(L[n] || L[0]), m = new Map(hex(L[0]).map((c, i) => [c, to[i]])); for (let k = 0; k < p.length; k += 4) { const c = p[k + 3] && m.get(p[k] << 16 | p[k + 1] << 8 | p[k + 2]); if (c !== undefined && p[k + 3]) { p[k] = c >> 16; p[k + 1] = c >> 8 & 255; p[k + 2] = c & 255; } } q.putImageData(d, 0, 0); return t; }
   const h = LOOKS[n][1]; for (let k = 0; k < p.length; k += 4) { if (!p[k + 3]) continue; const r = p[k] / 255, G_ = p[k + 1] / 255, b = p[k + 2] / 255, mx = Math.max(r, G_, b), mn = Math.min(r, G_, b), c = mx - mn; if (c < .12 || mx !== r || c / mx < .58) continue; const sh = 60 * (G_ - b) / c, s = h < 0 ? .12 : c / mx * (h === 110 ? .78 : .92), H2 = h < 0 ? 210 : h + sh * .6, v = h < 0 ? mx * .85 : h === 110 ? mx * .74 : mx, f = m => { const z = (m + H2 / 60) % 6; return v - v * s * Math.max(0, Math.min(z, 4 - z, 1)); }; p[k] = f(5) * 255; p[k + 1] = f(3) * 255; p[k + 2] = f(1) * 255; } q.putImageData(d, 0, 0); return t;
 }
@@ -37,7 +37,7 @@ const plain = i => { const t = document.createElement('canvas'); t.width = i.wid
 const worn = new Map(), body = (ch, n) => { if (!n) return imgs[ch]; const k = ch + n; let t = worn.get(k); if (!t) { t = outfit(plain(imgs[ch]), ch, n); worn.set(k, t); if (worn.size > 3) worn.delete(worn.keys().next().value); } return t; };
 /** a body with a weapon drawn into its hands */
 function dress(b, sw) { const t = document.createElement('canvas'); t.width = b.width; t.height = b.height; const q = t.getContext('2d'); q.drawImage(b, 0, 0); q.drawImage(imgs['sw_' + sw], 0, 0); return t; }
-let shine = 0, royal = 0, arm = null, rush = 0, lookOn = '', hue = HUE.heir; const heroes = {}; export function look(n, sw = 'heir', ch = 'heir') { shine = n === ROYAL ? ASCENDED[ch][1] : n > 5 ? GOALS[n - 6]?.glow : 0; royal = n === ROYAL ? ch : n === WON ? ch + 2 : 0; arm = imgs['sw_' + sw];
+let shine = 0, royal = 0, arm = null, rush = 0, lookOn = '', hue = HUE.heir; const heroes = {}; export function look(n, sw = 'heir', ch = 'heir') { shine = n === ROYAL ? ASCENDED[ch][1] : layer(n, ch) ? 0 : n > 5 ? GOALS[n - 6]?.glow : 0; royal = n === ROYAL ? ch : layer(n, ch); arm = imgs['sw_' + sw];
   A.hero = atlasOf(ch); chNow = ch; heroes[0] ||= imgs.hero; if ((SWORDS[sw].ch || 'heir') !== ch) sw = START[ch]; if (ch !== 'heir') { hue = HUE[sw]; if (lookOn !== ch + n + sw) { lookOn = ch + n + sw; imgs.hero = dress(body(ch, n), sw); for (const k in tints) if (k.startsWith('hero')) delete tints[k]; } return; }
   // the hero in his family's colours, with the sword he carries drawn into his hand
   heroes[n] ||= outfit(plain(heroes[0]), 'heir', n);
@@ -79,7 +79,7 @@ export const clock = () => play ? play.s : 0;
 export function face(ch, el, n = 0, sw = START[ch]) { if ((SWORDS[sw]?.ch || 'heir') !== ch) sw = START[ch];
   heroes[0] ||= imgs.hero; const at = atlasOf(ch), f = at.f[at.a.idle[0]], N = 54, x = Math.round(N / 2 - f[4] - f[6]), y = N - 2 - f[3], q = el.getContext('2d'); el.width = el.height = N; q.imageSmoothingEnabled = false; const put = im => q.drawImage(im, f[0], f[1], f[2], f[3], x, y, f[2], f[3]);
   put(ch === 'heir' ? heroes[0] : imgs[ch]); outfit(el, ch, n); put(imgs['sw_' + sw]);
-  if (n >= ROYAL) { const c = document.createElement('canvas'), k = c.getContext('2d'); c.width = im0(ch).width; c.height = im0(ch).height; k.drawImage(ch === 'heir' ? heroes[n] ||= outfit(plain(heroes[0]), ch, n) : body(ch, n), 0, 0); k.drawImage(imgs['sw_' + sw], 0, 0); q.clearRect(0, 0, N, N); q.drawImage(compose(n === WON ? ch + 2 : ch, c, n === WON ? null : im0(ch), at, f, 1.3, 0, imgs['sw_' + sw]), Math.round(N / 2 - f[6]) - ANCHOR[0], N - 2 - ANCHOR[1]); }
+  if (n === ROYAL || layer(n, ch)) { const c = document.createElement('canvas'), k = c.getContext('2d'); c.width = im0(ch).width; c.height = im0(ch).height; k.drawImage(ch === 'heir' ? heroes[n] ||= outfit(plain(heroes[0]), ch, n) : body(ch, n), 0, 0); k.drawImage(imgs['sw_' + sw], 0, 0); q.clearRect(0, 0, N, N); q.drawImage(compose(layer(n, ch) || ch, c, layer(n, ch) ? null : im0(ch), at, f, 1.3, 0, imgs['sw_' + sw]), Math.round(N / 2 - f[6]) - ANCHOR[0], N - 2 - ANCHOR[1]); }
 }
 // a still picture of a fighter for the door cards
 export function portrait(foe, el) { const f = foe.idle ? fr(foe.id, foe.idle[0], foe.idle[1][0]) : fr(foe.id, 'idle', 0); const N = foe.big ? 88 : 62; el.width = el.height = N; const q = el.getContext('2d'); q.imageSmoothingEnabled = false; const k = Math.min(1, (N - 4) / f[3]); q.drawImage(imgs[foe.id], f[0], f[1], f[2], f[3], N / 2 - (foe.id === 'warlock' ? f[4] : f[2] / 2) * k, N - f[3] * k, f[2] * k, f[3] * k); }
@@ -316,7 +316,7 @@ function opening(dt) {
 /* ---------- a new sword: he draws it and holds it up ---------- */
 export function equip(n, id, ch = 'heir', bare, up) { look(n, id, ch); show = { t: 0, x: 0, id, bare, up }; parts = []; vfx = []; nums = []; words = []; cam.x = 0; cam.sh = 0; cam.kx = 0; }
 /** the same pose, straight away and without the fanfare: for trying things on */
-export function tryOn(n, id, ch, sil) { equip(n, id, ch, true); show.t = .8; show.b = 1; show.up = n >= ROYAL ? 1 : 12; show.sil = sil; }
+export function tryOn(n, id, ch, sil) { equip(n, id, ch, true); show.t = .8; show.b = 1; show.up = n === ROYAL || layer(n, ch) ? 1 : 12; show.sil = sil; }
 export const unequip = () => { show = null; };
 function showcase(dt) {
   const s = show.t += dt, up = s > .55, x = 70, y = (show.bare ? -22 : -4) - (show.up || 0), O = PO[chNow], lp = O ? O.lp : [26, -62]; g.fillStyle = `rgba(8,4,12,${Math.min(.72, s * 3)})`; g.fillRect(-60, -620, 280, 900); if (up) { const e = Math.min(1, (s - .55) * 4); g.save(); g.translate(x + lp[0], y + lp[1]); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + s * .25, r = 330 * e; g.fillStyle = `rgba(${hue[1]},${i % 2 ? .16 : .1})`; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a - .1) * r, Math.sin(a - .1) * r); g.lineTo(Math.cos(a + .1) * r, Math.sin(a + .1) * r); g.fill(); } g.restore(); lit(hue[1], x + lp[0], y + lp[1], 66 * e, .7); }
@@ -431,6 +431,7 @@ export function toWorld(x, y) { const r = cv.getBoundingClientRect(); return [(x
 function hud(dt) {
   const E = D.E, P = D.P, R = D.R, k = E.hp / E.max, y = top + 9; hpLag += (k - hpLag) * Math.min(1, dt * 3.2); if (hpLag < k) hpLag = k; const mk = R.hp / D.S.max; myLag += (mk - myLag) * Math.min(1, dt * 3); if (myLag < mk) myLag = mk;
   text(D.f.name, 78, y + 2, 13, '#f6ead6', 'center', 1, 'Jacquard 12', 400); bar(20, y + 11, 116, 5, k, '#d8382f', hpLag, '#ffe0b0'); const pk = E.st === 'stun' ? Math.max(0, E.t / (4.3 + D.S.stun)) : E.po / E.poMax; bar(34, y + 19, 88, 2.6, Math.min(1, pk), E.st === 'stun' ? '#fff' : GLD, 0, ''); if (D.modName) text(D.modName, 78, y + 28, 9, '#ffb04a');
+  if (opts.clock) { const s = Math.floor(R.time), race = R.new && !R.won, c = !race || s >= 300 ? '#a89aa6' : s >= 240 ? '#ff9a4a' : '#ffd45a'; text(`${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`, 17, y + 20.5, 10, c); } // fighting time so far: gold while the five minute goal is still open
   const by = H - bot - 14; bar(36, by, 84, 6, mk, mk < .3 ? '#ff5a3a' : '#5fbf55', myLag, '#ffd0b0'); text(Math.ceil(R.hp) + '', 78, by + 3, 9, '#fff'); if (D.S.shield > 0) bar(36, by - 6, 84, 2.6, R.shield / D.S.shield, '#8fb4ea', 0, ''); const n = D.S.pips; for (let i = 0; i < n; i++) { const x = 78 - (n - 1) * 6 + i * 12, yy = by - 13, on = i < P.pips; g.fillStyle = '#0c070c'; g.beginPath(); g.arc(x, yy, 3.4, 0, 7); g.fill(); g.fillStyle = on ? '#f2e2c0' : '#4a3c4a'; g.beginPath(); g.arc(x, yy, 2.4, 0, 7); g.fill(); if (i === P.pips) { g.strokeStyle = '#f2e2c0'; g.lineWidth = 1; g.beginPath(); g.arc(x, yy, 2.4, -1.57, -1.57 + 6.28 * P.pipT / D.S.regen); g.stroke(); } }
   // what the sword (or the quiver) has stored up
   const w = k => R.sword.id === k || R.sword.id2 === k, rows = []; if (D.ch === 'archer') rows.push([D.S.quiver, Math.floor(P.arrows), hue[2]]); if (w('sun')) rows.push([4, P.heat, '#ff9a3a']); if (w('rod')) rows.push([4, P.volt || 0, '#ffe75a']); if (w('tide')) rows.push([3, P.els.length, '#6de6f2']); if (w('thorn')) rows.push([4, P.drops, '#a8f05a']); if (w('thunder')) rows.push([3, P.drum, '#ffe75a']); if (w('reap') && P.dbl) rows.push([5, P.dbl, '#9cf0b8']); if (w('storm')) rows.push([5, P.volt || 0, '#8fd0ff']); if (w('ember')) rows.push([5, P.heat, '#ff9a3a']); if (w('glass')) rows.push([4, P.sharp, '#e6c8ff']); if (w('royal')) rows.push([3, P.crowns, '#ffd45a']); if (w('frost') || w('rime')) rows.push([5, Math.min(5, Math.round(E.chill)), '#9be8ff']);
