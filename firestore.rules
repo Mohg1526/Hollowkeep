@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{room}/members/{player} {
+      function goodRoom() { return request.auth != null && room.matches('^[A-Z]{5}[0-9]{2}$'); }
+      function goodRuns() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name', 'runs']) && d.keys().hasAll(['name', 'runs'])
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 14
+          && d.runs is string && d.runs.size() <= 1500;
+      }
+      allow read: if goodRoom();
+      allow create, update: if goodRoom() && request.auth.uid == player && goodRuns();
+      allow delete: if goodRoom() && request.auth.uid == player;
+    }
+  }
+}

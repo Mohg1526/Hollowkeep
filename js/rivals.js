@@ -4,6 +4,8 @@ import { SWORDS, CHARS, TRAITS, fits, TOP } from './data.js';
 const own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k), num = (v, a, b) => /^\d{1,6}$/.test(v) && +v >= a && +v <= b;
 export const clean = s => String(s ?? '').normalize('NFC').replace(/[^\p{L}\p{N} ._'’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
 export const newId = () => Array.from({ length: 7 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.random() * 32 | 0]).join('');
+/** keep the newest thirty, and never lose the five best */
+export const keep = L => { const top = [...L].sort((a, b) => floor(b) - floor(a) || b.won - a.won || a.time - b.time).slice(0, 5); return L.filter((p, i) => i < 30 || top.includes(p)); };
 const floor = p => Math.max(1, Math.min(99, p.won && p.d === p.won + 1 ? p.won : p.d)), rank = (a, b) => b.d - a.d || b.won - a.won || a.time - b.time;
 /** one of your own past heirs, in the shape that travels */
 export const mine = (p, id, me) => ({ u: id, by: me, g: p.g, n: clean(p.n), ch: p.ch, look: p.look, tr: p.tr, sw: p.sword.id, sw2: p.sword.id2 || '', lv: Math.min(99, p.sword.lv || 0), d: floor(p), won: p.won || 0, cu: p.cu || 0, k: p.kills || 0, time: Math.min(999999, p.time || 0) });
@@ -12,8 +14,8 @@ const sum = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Ma
 const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
 const F_ = ['g', 'n', 'ch', 'look', 'tr', 'sw', 'sw2', 'lv', 'd', 'won', 'cu', 'k', 'time'], N_ = ['g', 'look', 'lv', 'd', 'won', 'cu', 'k', 'time'];
 /** your five best, the one who went in last, and up to two from each friend */
-export function pack(id, me, past, pals) {
-  const M = past.map(p => { try { return mine(p, id, me); } catch { return null; } }).filter(valid), best = [...M].sort(rank).slice(0, 5); if (M[0] && !best.includes(M[0])) best.push(M[0]); if (!best.length) return '';
+export function pack(id, me, past, pals, five) {
+  const M = past.map(p => { try { return mine(p, id, me); } catch { return null; } }).filter(valid), best = [...M].sort(rank).slice(0, 5); if (!five && M[0] && !best.includes(M[0])) best.push(M[0]); if (!best.length) return '';
   const got = {}, more = [...pals].filter(r => valid(r) && r.u !== id).sort(rank).filter(r => (got[r.u] = (got[r.u] || 0) + 1) <= 2).slice(0, 10), L = [...best, ...more], U = [...new Set(L.map(r => r.u))];
   const body = b64([U.map(u => u + ',' + L.find(r => r.u === u).by).join(';'), ...L.map(r => [U.indexOf(r.u), ...F_.map(k => r[k])].join('|'))].join('\n')); return `HK1~${body}~${sum(body)}`;
 }
