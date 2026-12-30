@@ -7,7 +7,7 @@ export const THEMED = {
   16: { heir: 'The Heir Crowned', maul: 'The Mountain King', archer: 'The Queen', mage: 'Crown of the Deep', fist: 'The Sultan', blade: 'The Duchess' }
 };
 /** which set of parts a skin is drawn with, or 0 when it is only a new colour */
-export const layer = (n, ch) => n === 18 ? ch + 2 : THEMED[n] ? ch + n : 0;
+export const layer = (n, ch) => n === 18 ? ch + 2 : n === 19 ? ch + 3 : THEMED[n] ? ch + n : 0;
 let T = 0, v = 0; const poly = (P, c) => cloth(P, c, T, v, 28), drift = y => { const u = Math.max(0, y - 6) / 28; return Math.round(Math.sin(T * 2.4 - y * .13) * 1.5 * u - Math.max(0, v) * 7 * u); };
 // a scarf like a flame, streaming out behind
 const ribbon = (x, y, L, A, B, C, ph) => { const r = Math.max(0, v); for (let i = 0; i < L; i++) { const u = i / L, Y = y + Math.round(Math.sin(i * .33 + ph - T * (4 + r * 3)) * (2.6 - r) * u - u * 3 + (1 - r) * u * u * 4), w = i < 2 ? 3 : Math.max(1, Math.round(4 - u * 2.4)); px(x - i, Y, 1, w, u > .8 ? C : u > .55 ? B : A); px(x - i, Y + w - 1, 1, 1, u > .8 ? B : '#8a2c14'); } };

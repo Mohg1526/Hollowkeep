@@ -1,5 +1,5 @@
 // Music: Ragnar Random, MintoDog. Effects: see CREDITS.txt. Every loop has spare music on both sides, so decoder delay cannot click.
-const LOOP = {title: [7717, 4838400], w0: [7717, 3951360], w1: [7717, 6773760], w2: [7717, 3175200], w3: [7717, 4618473], w4: [7717, 3078982], boss: [7717, 3078982], last: [7717, 5821200]};
+const LOOP = {title: [7717, 4838400], w0: [7717, 3951360], w1: [7717, 6773760], w2: [7717, 3175200], w3: [7717, 4618473], w4: [7717, 3759596], w5: [7717, 2910486], boss: [7717, 3078982], boss2: [7717, 2381400], last: [7717, 5821200], king: [7717, 2701495], king3: [7717, 4776692]};
 // [files, volume, speed, delay, longest]
 const SFX = {
   swing: [[['z_swing1', 'z_swing2'], .3, 1.15, 0, .35], [['whoosh-2'], .25, 1.2]], cut: [[['impactPunch_heavy_000', 'impactPunch_heavy_001'], .55, 1.15], [['z_clash3'], .16, 1.4, 0, .2]], crit: [[['z_clash1', 'z_clash2'], .4, .95], [['impactPunch_heavy_000', 'impactPunch_heavy_001'], .8, .9]], clang: [[['z_clash1', 'z_clash2', 'z_clash3'], .26, 1.3, 0, .3], [['impactWood_medium_001'], .3, .8]],
