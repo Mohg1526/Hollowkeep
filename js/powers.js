@@ -26,5 +26,15 @@ export function knife(g, id, x, y, rot, stuck, s = 1) {
   const [e, m, d, h, u] = KN[id] || KN.nightknife, L = '#140c14'; g.save(); g.translate(x, y); g.rotate(rot); if (s !== 1) g.scale(s, s); const a = stuck ? 4 : 10, q = -a; g.fillStyle = L; g.fillRect(q - 8, -2, 8, 4); g.fillRect(q - 2, -3, 3, 6); g.fillRect(q, -2, a, 4);
   g.fillStyle = stuck ? m : d; g.fillRect(q - 7, -1, 6, 2); if (stuck) { g.fillStyle = e; g.fillRect(q - 7, -1, 6, 1); } g.fillStyle = h; g.fillRect(q - 5, -1, 1, 2); g.fillRect(q - 3, -1, 1, 2); g.fillStyle = u; g.fillRect(q - 8, -1, 1, 2); g.fillRect(q - 1, -2, 1, 4); if (id === 'moonknife') { g.fillStyle = m; g.fillRect(q, -1, a - 1, 1); g.fillRect(q + 2, -3, a - 4, 2); g.fillStyle = e; g.fillRect(q + 2, -3, a - 4, 1); } else { g.fillStyle = m; g.fillRect(q, -1, a - 1, 2); g.fillStyle = e; g.fillRect(q, -1, a - 1, 1); if (!stuck) { g.fillStyle = L; g.fillRect(-1, -2, 1, 1); g.fillRect(-1, 1, 1, 1); } if (id === 'barbknife') { g.fillStyle = d; g.fillRect(q + 2, -3, 1, 2); g.fillRect(q + 2, 1, 1, 2); } if (id === 'quillknife') { g.fillStyle = m; g.fillRect(q - 10, -3, 4, 1); g.fillRect(q - 10, 2, 4, 1); } } g.restore();
 }
-// where each of the ten goes in, as parts of the body, and how it leans
-export const SPOTS = [[-.25, -.1, .15], [.2, .28, -.3], [-.35, .42, -.15], [.1, -.42, .5], [.35, .02, .3], [-.1, .16, 0], [-.4, -.36, .55], [.3, -.22, .2], [.02, .56, -.45], [-.15, -.62, .75]];
+/** a knife that has gone in, in whole pixels: (x, y) is where it meets the body, a how the grip rises, n how much still shows */
+export function stuck(g, id, x, y, a, n = 7) {
+  const [e, m, d, h, u] = KN[id] || KN.nightknife, X = -Math.cos(a), Y = -Math.sin(a), dot = (k, w, c, l = 1) => { g.fillStyle = c; g.fillRect(x + Math.round(X * k), y + Math.round(Y * k) + w, 1, l); };
+  x = Math.round(x); y = Math.round(y); g.fillStyle = 'rgba(16,4,12,.8)'; g.fillRect(x, y - 1, 1, 4); g.fillRect(x + 1, y, 1, 2); // the cut it made
+  for (let k = 1; k <= n; k++) dot(k, 2, 'rgba(12,4,16,.45)'); // its shadow
+  for (let k = 0; k <= n; k++) { if (k < 3) { dot(k, 0, e); dot(k, 1, m); } else if (k > 3) { dot(k, 0, k === n ? u : m); dot(k, 1, k === n ? u : d); } } dot(3, -1, u, 4);
+  if (id === 'barbknife') { dot(1, -1, d); dot(1, 2, d); } if (id === 'quillknife') { dot(n, -1, m); dot(n, 2, m); } if (id === 'moonknife') { dot(1, -1, e); dot(2, -1, m); }
+}
+/** where the nth knife sits in one picture of an enemy, measured from his feet: worked out beforehand for every picture, always on his body */
+export const pin = (at, n, i) => { const { o, s } = at.k, c = s[n] || s[0], v = j => { const k = c.charCodeAt(i % 10 * 2 + j); return k - (k > 92 ? 36 : 35) + o[j]; }; return [v(0), v(1)]; };
+// how each of the ten leans, by where it went in: high ones level, low ones with the grip up towards her hand
+export const LEAN = [.08, .26, -.12, .34, .02, .42, .16, -.2, .3, -.06];
