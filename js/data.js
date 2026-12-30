@@ -224,7 +224,7 @@ export const GOALS = [
   { id: 'storm', n: 'Eye of the storm', t: 'Parry every blow of a boss Onslaught. Curse 2 or higher.', l: 'Tempest', m: ['12141e', '262c40', '465270', '8694b8'], a: ['a07a10', 'ffd83a', 'fff8c0'], glow: '255,220,80' },
   { id: 'nine', n: 'Clean sweep', t: 'Beat every boss in the tower, over any number of climbs.', l: 'Bloodmoon', m: ['12080c', '2c1018', '54182a', '8c2a3e'], a: ['8a1020', 'f0283c', 'ff9a8a'], glow: '255,50,60' },
   { id: 'deep', n: 'Past the top', t: 'Reach floor 25.', l: 'Starlit', m: ['100c2a', '241c58', '443a96', '8a80e0'], a: ['6a5ab0', 'd0c0ff', 'ffffff'], glow: '170,150,255' },
-  { id: 'four', n: 'The second throne', t: 'Beat floor 15.', l: 'Royal', m: ['2a0c38', '581c74', '9038b0', 'd888ec'], a: ['9a641a', 'ffcc4a', 'fff4b8'], glow: '255,205,90' },
+  { id: 'four', n: 'The second crown', t: 'Beat floor 15.', l: 'Royal', m: ['2a0c38', '581c74', '9038b0', 'd888ec'], a: ['9a641a', 'ffcc4a', 'fff4b8'], glow: '255,205,90' },
   { id: 'true', n: 'The true heir', t: 'Beat a full climb at Curse 9.', l: 'Ascended', m: ['0a080c', '1a161e', '342c38', '5c5060'], a: ['b06a10', 'ffc83a', 'fffad0'], glow: '255,170,40' }
 ];
 // The opening, one line per picture. The second number is how long it stays up.
@@ -232,7 +232,7 @@ export const INTRO = [['One night a year, the sea gives back a castle.', 6], ['I
 // What happens the first time floor 10 falls, and the first time floor 15 does. Lines and seconds, as above.
 export const TALES = {
   10: [['The seat is yours. You reach for it.', 4.6], ['It was only ever a chair.', 4.4], ['The castle was never ten floors tall.', 6.4], ['Somebody has been watching you climb.', 5.4], ['Then he can watch the rest of it.', 4.2]],
-  15: [['Behind the gate stands another throne, in chains.', 5], ['You cut it loose.', 4.4], ['Everyone who never came out was holding it shut.', 7], ['The chains were not there to keep you out.', 5.6], ['Five floors left.', 4.6]]
+  15: [['Behind the gate waits another false seat, in chains.', 5], ['You cut it loose.', 4.4], ['Everyone who never came out was holding it shut.', 7], ['The chains were not there to keep you out.', 5.6], ['Five floors left.', 4.6]]
 };
 // What the last goal turns each of them into (drawn in royal.js).
 export const ASCENDED = { heir: ['The Hollow King', '90,235,255'], maul: ['Mountainheart', '255,120,30'], archer: ['Seraph', '255,225,140'], mage: ['Nightfall', '190,130,255'], fist: ['The Djinn', '255,140,60'], blade: ['Dragon Queen', '255,140,50'] };
