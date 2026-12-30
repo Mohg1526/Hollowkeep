@@ -1,0 +1,28 @@
+// The skins for taking the throne once, one per fighter. Drawn the way the fighters are: no outlines, two or three flat shades, few pixels.
+export const WON = 18;
+export const PAL = {
+  heir2: 'a02018:5e6a82 550f0a:7a1a28 300f0a:2e1622 cf4521:98a6bc df7e27:c08a30 f0d71e:f4d468',
+  archer2: '04303e:5c1e16 044c4c:a03c1a 1a7546:c47a2c 481c28:3c2018 5f2c36:54301e 814946:7c4a28 f2f2f2:f4e6cc b2e1e8:d4b088',
+  maul2: '327da3:6a5140 23346d:1c2c2c 325690:33504c 4db0c8:947657 73dddc:cdbb98 b5fff3:f4ecd4 bc3e5b:dc9a3a 8f2742:a86420 8e1f4b:7a3a2a bc5050:b0604a e58064:e09468',
+  mage2: '1e1573:e8dfcf 17094e:b8a490 1e478a:cdbba4 4178c2:c07828 6de6f2:f0c040 e9c129:e8dfcf 614414:b8a490'
+};
+let q = null; export const on = c => { q = c; };
+const px = (x, y, w, h, c) => { q.fillStyle = c; q.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const rows = (x, y, s, C) => s.forEach((r, j) => [...r].forEach((k, i) => { if (C[k]) px(x + i, y + j, 1, 1, C[k]); }));
+const dots = (P, c) => P.forEach(([x, y, w = 1]) => px(x, y, w, 1, c));
+// a flat shape that swings from the shoulders: T is time, v is how fast he runs
+const cloth = (P, c, T, v, h) => { let a = 99, b = -99; for (const p of P) { a = Math.min(a, p[1]); b = Math.max(b, p[1]); } for (let y = a; y < b; y++) { const X = [], u = Math.max(0, y - 6) / h, s = Math.sin(T * 2.4 - y * .13) * 1.5 * u - Math.max(0, v) * 7 * u; P.forEach((p, i) => { const r = P[(i + 1) % P.length], Y = y + .5; if ((p[1] <= Y) !== (r[1] <= Y)) X.push(p[0] + (Y - p[1]) / (r[1] - p[1]) * (r[0] - p[0])); }); X.sort((m, n) => m - n); for (let k = 0; k + 1 < X.length; k += 2) { const l = Math.round(X[k] + s); px(l, y, Math.round(X[k + 1] + s) - l, 1, c); } } };
+const LEAF = { y: '#ecb43c', o: '#d8642a', r: '#a02c1c' };
+export const behind = {
+  heir2(T, v) { cloth([[-7, 4], [3, 4], [4, 33], [-3, 35], [-13, 34], [-16, 31], [-11, 14]], '#64131f', T, v, 30); cloth([[-8, 5], [-4, 5], [-8, 34], [-13, 34], [-16, 31], [-11, 14]], '#981f2c', T, v, 30); cloth([[-9, 9], [-8, 9], [-12, 33], [-14, 32]], '#c23a3c', T, v, 30); },
+  maul2(T, v) { cloth([[-9, 6], [2, 6], [1, 28], [-5, 30], [-11, 27], [-12, 14]], '#33504c', T, v, 26); cloth([[-9, 9], [-7, 9], [-8, 28], [-11, 27], [-12, 15]], '#25403e', T, v, 26); },
+  archer2() { },
+  mage2() { for (let a = 2.75; a < 6.7; a += .05) px(Math.round(-1 + Math.cos(a) * 10), Math.round(-1 + Math.sin(a) * 10), 1, 1, '#f0c040'); for (const a of [3.14, 3.93, 4.71, 5.5, 6.28]) for (let r = 12; r < 14; r++) px(Math.round(-1 + Math.cos(a) * r), Math.round(-1 + Math.sin(a) * r), 1, 1, '#f0c040'); }
+};
+export const over = {
+  heir2(T, v) { rows(-5, -6, ['...ssss...', '.dssLLss..', '.dssLLsss.', '.dsssssss.', '.dgggGGGg.', '.dskkkkkk.', '.ddssssLs.', '.ddssksks.', '..ddssss..', '...ddss...'], { s: '#98a6bc', L: '#ccd6e4', d: '#5e6a82', g: '#c08a30', G: '#f4d468', k: '#2e1622' });
+    const w = ([x, y, n = 1]) => [x + (y > -7 ? Math.round(Math.sin(T * 3 - y * .4) * .12 * (y + 9) - Math.max(0, v) * (y + 7) * .3) : 0), y, n]; dots([[-3, -9, 4], [-5, -8, 7], [-7, -7, 7], [-8, -6, 4], [-9, -5, 3], [-9, -4, 3], [-10, -3, 3], [-10, -2, 2], [-10, -1, 2]].map(w), '#c23a3c'); dots([[-5, -7, 4], [-7, -6, 3], [-8, -5, 2], [-8, -4, 2], [-9, -3, 2], [-9, -2]].map(w), '#981f2c'); },
+  maul2() { rows(-11, 2, ['...ffff.......ff....', '..ffFFff.....fFFff...', 'fFFFfffff..ffFFffff.', 'fFFffffd....fffffffd', 'ffffdffd.....dffdfd.', 'dffd.dd.......dd.d..', '.dd.................'], { f: '#a8a49c', F: '#dcd8cc', d: '#74706c' }); rows(-8, -8, ['.b..........b.', 'bb..........bb', 'Bb...ssss...bB', 'bBb.ssLLss.bBb', '.bBsssLsssbBb.', '..bggggggggb..', '...dds........', '....ds........'], { s: '#7c8078', L: '#b4b8a8', d: '#54584f', b: '#cdbb98', B: '#f4ecd4', g: '#947657' }); },
+  archer2() { const A = [[-2, -7, 2], [-3, -8, 2], [-4, -9, 2], [-5, -10, 2], [-5, -11], [-6, -12], [-6, -13], [-6, -9], [-7, -10], [-7, -11], [-3, -10], [-3, -11], [-3, -12]]; dots(A, '#b08a5c'); dots(A.map(([x, y, w = 1]) => [2 - x - w, y, w]), '#b08a5c'); dots([[-6, -13], [-7, -11], [-3, -12], [-5, -11], [7, -13], [8, -11], [4, -12], [6, -11]], '#e8d0a0'); rows(-5, -6, ['..yo..oy...', '.oryoyroy..', '.ro.....ro.'], LEAF); rows(-11, 3, ['....oy..', '..oroyo.', '.yorroo.', 'oyyoror.', '.ororyo.', '..rooy..', '...ro...'], LEAF); rows(4, 3, ['.oy..', 'oyor.', 'royoo', '.oroy', '..ro.'], LEAF); },
+  mage2() { rows(-7, -7, ['.....www....', '...wwwwww...', '..dwwwwwww..', '..dwwwwgggg.', '..dwwwgkkkk.', '.ddwwwgffff.', '.ddwwwgefef.', '..ddwwgffff.', '..ddwwdgff..', '...ddwwdg...', '....dwwww...'], { w: '#e8dfcf', d: '#b8a490', g: '#f0c040', k: '#8a5038', f: '#f0b48c', e: '#5a3830' }); }
+};
